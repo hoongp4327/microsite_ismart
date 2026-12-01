@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /forms/
+
+Sitemap: https://online.ismart.edu.vn/sitemap.xml

@@ -1,0 +1,394 @@
+/* =========================================================
+   SECTION 04 — LỘ TRÌNH HỌC TẬP
+   Canvas thiết kế: 1440 × 721 · lưới 12 cột (lề 120)
+   Toạ độ / màu / cỡ chữ đọc trực tiếp từ file PSD.
+
+   2 thẻ cấp học nằm cạnh nhau, mỗi thẻ có hàng nút dẫn sang trang
+   chi tiết từng lớp. Section không ghim, không hiệu ứng theo cuộn,
+   nền là một ảnh tĩnh — nên cũng không cần file JS riêng.
+
+   Bên trong thẻ dùng đơn vị cqw (% bề rộng CHÍNH THẺ ĐÓ — mỗi thẻ
+   tự khai báo container) nên thẻ giữ đúng tỉ lệ bản vẽ ở mọi cỡ.
+   ========================================================= */
+
+.rm{
+  /* --- màu riêng của section, gom về một chỗ cho dễ chỉnh --- */
+  --rm-cream:   #FDF3EA;   /* nền thẻ tiểu học     */
+  --rm-blue:    #2467FE;   /* nền thẻ trung học    */
+  --rm-orange:  #FF3C00;   /* chữ + badge tiểu học */
+  --rm-ink:     #031B4C;   /* chữ đậm trong panel  */
+  --rm-muted:   #5B6478;   /* chữ phụ trong panel  */
+  --rm-line:    #E4EAF5;   /* đường kẻ / viền nhạt */
+  --rm-tint:    #F4F8FF;   /* nền ô chủ đề         */
+
+  /* 4 chấm màu của khối "Con nhận được gì?" — thứ tự cố định
+     theo bộ flyer: từ vựng · nghe nói · ngữ pháp · kết quả */
+  --rm-green:   #3DB35A;
+  --rm-orange2: #FF7A1A;
+  --rm-purple:  #7B5CE6;
+  --rm-pink:    #EE3B6B;
+
+  position: relative;
+  padding-block: clamp(40px, 5vw, 72px);
+  background: #fff;
+}
+
+.rm__stage{
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* Khung bo góc 1200 × 638 — đúng như "Group 12/13" trong PSD.
+   Trước đây section này tràn hết bề ngang màn hình; bản thiết kế
+   thực ra là một tấm thẻ nằm gọn trong cột nội dung 1200px.       */
+/* Bỏ aspect-ratio khoá cứng 1200/638: nay khung cao theo nội dung
+   bên trong, nên 2 thẻ nằm ngang có dài thêm cũng không bị cắt. */
+.rm__frame{
+  position: relative;
+  container-type: inline-size;   /* gốc cqw = bề rộng khung (1200) */
+  width: 100%;
+  /* dùng vw, KHÔNG dùng cqw: phần tử này tự khai báo container-type nên
+     cqw đặt trên chính nó sẽ tham chiếu ra ngoài, không phải bề rộng khung */
+  border-radius: clamp(18px, 2.8vw, 40px);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 24px 60px rgba(20, 60, 120, .12);
+}
+
+/* --- nền ---------------------------------------------------------------- */
+
+.rm__bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* --- khung nội dung ----------------------------------------------------- */
+
+/* Nội dung nay nằm trong luồng (không còn absolute) để khung tự cao
+   theo chữ. Lề ngang 9.9% ≈ 119px giữ đúng PSD. */
+.rm__inner{
+  position: relative;
+  z-index: 2;
+  padding: 7.2% 9.9%;
+}
+
+.rm__block{ width: 100%; }
+
+/* --- phần chữ ----------------------------------------------------------- */
+
+/* Bỏ .rm__eyebrow khỏi nhóm này: tracking âm -.025em dành cho 2 dòng
+   tiêu đề lớn, còn eyebrow đã lấy tracking chung từ base.css. */
+.rm__title,
+.rm__subtitle{
+  letter-spacing: -.025em;
+  line-height: 1.16;
+}
+
+/* cỡ chữ eyebrow lấy từ token chung trong base.css */
+.rm__eyebrow{
+  line-height: 1.3;
+  color: #041261;
+}
+
+.rm__title{
+  margin-top: 1cqw;
+  font-size: 3.734cqw;          /* 56/1200 rồi thu nhỏ 20% → ~44.8px */
+  font-weight: 800;
+  color: #FF4800;
+}
+
+.rm__subtitle{
+  margin-top: .67cqw;
+  font-size: 2.8cqw;            /* 42/1200 rồi thu nhỏ 20% → ~33.6px */
+  font-weight: 800;
+  color: #1868ED;
+}
+
+/* --- vùng chứa 2 thẻ ----------------------------------------------------
+   2 thẻ nằm NGANG cạnh nhau, mỗi thẻ là một nút chọn cấp học.
+   Khoá max-width để mỗi thẻ rộng ~420px, gần đúng 394px của PSD —
+   để rộng hết khối thì ruột thẻ (tính theo cqw) sẽ phình to lệch bản vẽ. */
+.rm__cards{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.9cqw;                  /* 35px */
+  width: 100%;
+  max-width: 74cqw;             /* 888px → mỗi thẻ ~427px */
+  margin-top: 4.5%;             /* 43px trong PSD */
+}
+
+/* Mỗi thẻ TỰ khai báo container: ruột thẻ tính theo bề rộng chính nó,
+   nên đứng cạnh nhau hay xếp dọc đều giữ đúng tỉ lệ.
+   Lưu ý: phần tử đã khai báo container-type thì KHÔNG tự dùng cqw của
+   mình được → padding của thẻ chuyển sang %, bo góc sang clamp.
+
+   Thẻ không còn là <button>: các link lớp nằm bên trong đã lo phần
+   điều hướng, nên thẻ chỉ là khối trình bày. */
+.rm__card{
+  container-type: inline-size;
+  position: relative;
+  padding: 6.79% 5.35% 6.79% 7.819%;                /* 33 / 26 / 33 / 38 */
+  border-radius: clamp(12px, 1.9vw, 24px);
+}
+
+.rm__card--a{
+  background: var(--rm-cream);
+  box-shadow: 0 18px 40px rgba(20, 60, 120, .10);
+}
+
+.rm__card--b{
+  background: var(--rm-blue);
+  box-shadow: 0 18px 44px rgba(16, 60, 160, .28);
+}
+
+/* --- nội dung thẻ ------------------------------------------------------- */
+
+.card__level{
+  font-size: 5.967cqw;                               /* 29 */
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.rm__card--a .card__level{ color: #FF3C00; }
+.rm__card--b .card__level{ color: #FFFFFF; }
+
+.card__row{
+  display: flex;
+  align-items: center;
+  gap: 4.938cqw;                                     /* 24 */
+  margin-top: 2.469cqw;                              /* 12 */
+}
+
+.card__circle{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width:  18.313cqw;                                 /* 89 */
+  height: 18.313cqw;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* icon là ảnh 1 màu → tô lại bằng mask để đổi màu theo từng bản */
+/* Icon dùng THẺ <img> với ảnh đã tô sẵn màu, KHÔNG dùng mask-image.
+   Trước đây icon là ảnh nét đen + mask-image để đổi màu; cách đó chạy
+   qua http nhưng khi mở file HTML trực tiếp (file://) thì Chrome chặn
+   mask trỏ tới file cục bộ vì lý do CORS → icon biến mất. Tô màu thẳng
+   vào file PNG là cách chắc ăn ở mọi kiểu mở trang. */
+.card__icon{
+  display: block;
+  object-fit: contain;
+}
+
+/* màu đã nằm sẵn trong file ảnh: A đỏ #DE4535 · B xanh #004EFF */
+.card__icon--a{
+  width:  9.877cqw;                                  /* 48 */
+  height: 11.317cqw;                                 /* 55 */
+}
+
+.card__icon--b{
+  width:  9.877cqw;                                  /* 48 */
+  height: 9.877cqw;
+}
+
+.card__benefit{
+  font-size: 4.63cqw;                                /* 22.5 */
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.38;
+}
+.card__benefit span{ display: block; white-space: nowrap; }
+
+.rm__card--a .card__benefit-1{ color: #031B4C; }
+.rm__card--a .card__benefit-2{ color: #438AFF; }
+.rm__card--b .card__benefit-1,
+.rm__card--b .card__benefit-2{ color: #00FFFC; }
+
+.card__bottom{
+  display: flex;
+  align-items: center;
+  gap: 3.909cqw;                                     /* 19 */
+  margin-top: 2.469cqw;                              /* 12 */
+}
+
+.card__aim{
+  font-size: 5.967cqw;                               /* 29 */
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.rm__card--a .card__aim{ color: #011947; }
+.rm__card--b .card__aim{ color: #FFFFFF; }
+
+.card__badge{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width:  18.519cqw;                                 /* 90 */
+  height: 18.519cqw;
+  border-radius: 2.881cqw;                           /* 14 */
+  font-size: 10.082cqw;                              /* 49 */
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+
+.card__badge sup{
+  font-size: .55em;
+  line-height: 1;
+  vertical-align: super;
+}
+
+.rm__card--a .card__badge{ background: #FF3D02; color: #fff; }
+.rm__card--b .card__badge{ background: #fff; color: #004EFF; }
+
+/* =========================================================
+   ĐÁY THẺ — "XEM CHI TIẾT CHƯƠNG TRÌNH" + link từng lớp
+   Mỗi link dẫn sang chuong-trinh/ipass-n/.
+   Cỡ chữ vẫn tính theo cqw của THẺ (phần tử con được phép),
+   nên thẻ co lại thì cả hàng link co theo đúng tỉ lệ.
+   ========================================================= */
+
+.card__more{
+  margin-top:  clamp(16px, 5.6cqw, 27px);
+  padding-top: clamp(13px, 4.5cqw, 22px);
+  border-top: max(1px, .21cqw) solid;
+}
+.rm__card--a .card__more{ border-top-color: rgba(3, 27, 76, .14); }
+.rm__card--b .card__more{ border-top-color: rgba(255, 255, 255, .28); }
+
+.card__more-label{
+  /* cqw ở đây tính theo VÙNG NỘI DUNG của thẻ (~370px ở 1440), nên
+     3.9cqw ≈ 14.4px; sàn px lo cho lúc thẻ xếp dọc ở màn hẹp. */
+  font-size: clamp(11.5px, 3.9cqw, 15px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.rm__card--a .card__more-label{ color: var(--rm-orange); }
+.rm__card--b .card__more-label{ color: #00FFFC; }
+
+/* Lưới auto-fit thay cho flex-wrap: cột rỗng tự co lại nên thẻ 3 lớp
+   vẫn trải đều hết hàng, còn thẻ 4 lớp khi phải xuống hàng thì pill lẻ
+   giữ đúng bề rộng một cột chứ không bị kéo dài hết hàng. */
+.card__links{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: clamp(8px, 2.05cqw, 10px);
+  margin: clamp(12px, 3.29cqw, 16px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* <li> chỉ là vỏ của một ô lưới — cho <a> chiếm trọn ô */
+.card__links li{ display: flex; }
+
+.card__link{
+  display: inline-flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: center;
+  gap: .4em;
+  padding: clamp(8px, 2.4cqw, 11px) clamp(8px, 2.6cqw, 14px);
+  border-radius: 999px;
+  border: max(1.5px, .31cqw) solid;
+  font-size: clamp(12px, 3.6cqw, 14px);
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease,
+              border-color .2s ease, transform .2s ease;
+}
+.card__link b{ font-size: 1.32em; font-weight: 800; }
+
+/* bản kem: viền cam, nền trắng → hover thì đảo lại */
+.rm__card--a .card__link{
+  background: #fff;
+  border-color: rgba(255, 60, 0, .35);
+  color: var(--rm-orange);
+}
+.rm__card--a .card__link:hover{
+  background: var(--rm-orange);
+  border-color: var(--rm-orange);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* bản xanh: viền trắng mờ → hover thì nền trắng, chữ xanh */
+.rm__card--b .card__link{
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .55);
+  color: #fff;
+}
+.rm__card--b .card__link:hover{
+  background: #fff;
+  border-color: #fff;
+  color: var(--rm-blue);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   RESPONSIVE — cỡ chữ trong thẻ đã quy theo cqw của chính thẻ
+   nên tự co đúng tỉ lệ; chỉ can thiệp khi khung đổi hình dạng.
+   ========================================================= */
+
+/* --- Tablet ----------------------------------------------------------- */
+
+@media (max-width: 1023px){
+  .rm__inner{ padding-inline: 7.5%; }
+  .rm__cards{ max-width: 100%; }
+}
+
+/* Khoảng 768–1119px: 2 thẻ vẫn nằm ngang nhưng đã hẹp, hàng 4 pill của
+   bản THCS không đủ chỗ. Ép cả hai thẻ về 2 cột pill → bản tiểu học
+   thành 2+1, bản THCS thành 2+2: cùng 2 hàng nên đáy hai thẻ bằng nhau. */
+@media (min-width: 768px) and (max-width: 1119px){
+  .card__links{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- Mobile: nền lấy phần có nhân vật, 2 thẻ xếp dọc -------------------- */
+
+@media (max-width: 767px){
+  .rm__bg{ object-position: 78% top; }
+
+  .rm__inner{ padding: 9% 7%; }
+
+  /* chữ nằm trên ảnh → thêm quầng sáng cho dễ đọc */
+  .rm__head{ text-shadow: 0 1px 14px rgba(255, 255, 255, .85); }
+
+  /* khung hẹp lại nên cqw nhỏ đi nhiều → khoá lại bằng clamp */
+  .rm__title   { font-size: clamp(19px, 6.08cqw, 27px); }
+  .rm__subtitle{ font-size: clamp(15px, 4.72cqw, 22px); }
+
+  /* Để ngang ở 375px thì mỗi thẻ chỉ còn ~135px, ruột thẻ (tính theo
+     cqw của chính thẻ) tụt xuống cỡ 7px — không đọc được. Nên xếp DỌC:
+     thẻ rộng ~287px, chữ về lại cỡ đọc tốt và giữ nguyên đủ nội dung. */
+  .rm__cards{
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 100%;
+    margin-top: 7%;
+  }
+
+}
+
+/* --- Tôn trọng thiết lập giảm chuyển động ------------------------------ */
+
+@media (prefers-reduced-motion: reduce){
+  .card__link{ transition: none; }
+  .card__link:hover{ transform: none; }
+}

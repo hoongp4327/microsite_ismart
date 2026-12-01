@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="vi" data-ilead-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iSMART | iLEAD - Learn today, lead tomorrow</title>
+<meta name="description" content="Chương trình tiếng Anh trực tuyến theo chuẩn đầu ra quốc tế dành cho học sinh tiểu học.">
+<link rel="icon" type="image/png" href="uploads/favicon.png">
+<link rel="apple-touch-icon" href="uploads/apple-touch-icon.png">
+<script src="./support.js"></script>
+<script src="uploads/ilead-nav.js?v=7c700cf5" defer></script>
+<script src="uploads/teachers-strip.js?v=2" defer></script>
+<script src="../shared/lead-form.js"></script>
+<script src="../shared/referral.js"></script>
+<link rel="canonical" href="https://online.ismart.edu.vn/ilead/">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@1" rel="stylesheet">
+<link href="uploads/replacement-sections.css" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FFFFFF; color: #1A1A1A; font-family: "Open Sans", Calibri, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #E8501B; text-decoration: none; }
+  a:hover { color: #1B3A6B; }
+  input, select, textarea, button { font-family: inherit; font-size: 16px; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes mascotBob {
+    0%,100% { transform: translate3d(0,0,0) rotate(-1deg); }
+    50% { transform: translate3d(0,-13px,0) rotate(1deg); }
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes heroCtaFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes zaloWiggle {
+    0%, 72%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    76% { transform: translate3d(0, -2px, 0) rotate(-4deg); }
+    80% { transform: translate3d(0, -4px, 0) rotate(4deg); }
+    84% { transform: translate3d(0, -2px, 0) rotate(-3deg); }
+    88% { transform: translate3d(0, 0, 0) rotate(2deg); }
+    92% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  }
+  .zalo-floating {
+    position: fixed;
+    z-index: 120;
+    right: 22px;
+    bottom: 22px;
+    display: block;
+    width: 92px;
+    height: 92px;
+    border-radius: 26px;
+    transform-origin: 72% 82%;
+    filter: drop-shadow(0 10px 18px rgba(0,84,190,.24));
+    animation: zaloWiggle 3.6s ease-in-out infinite;
+    transition: filter .2s ease;
+  }
+  .zalo-floating img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .zalo-floating:hover { filter: drop-shadow(0 14px 22px rgba(0,84,190,.34)); }
+  .zalo-floating:focus-visible { outline: 3px solid #F5A623; outline-offset: 4px; }
+  .young-form { margin-top: 42px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .young-form-field { display: flex; min-width: 0; flex-direction: column; gap: 9px; }
+  .young-form-field--full { grid-column: 1 / -1; }
+  .young-form-label { font-size: 14px; font-weight: 700; color: #1B3A6B; }
+  .young-form-control { width: 100%; min-height: 50px; border: none; border-bottom: 2px solid #E5E5E5; border-radius: 0; padding: 12px 2px; background: transparent; color: #1A1A1A; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+  textarea.young-form-control { min-height: 78px; resize: vertical; }
+  .young-form-control:focus { border-bottom-color: #E8501B; box-shadow: 0 2px 0 rgba(232,80,27,.12); }
+  .young-form-field[data-invalid] .young-form-control { border-bottom-color: #D93025; }
+  .young-field-error { display: none; color: #B3261E; font-size: 12px; font-weight: 600; line-height: 1.4; }
+  .young-form-field[data-invalid] .young-field-error { display: block; }
+  .young-form-actions { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 14px; }
+  .young-form-submit { border: none; border-radius: 999px; padding: 20px 44px; background: #E8501B; color: #FFFFFF; box-shadow: 0 16px 34px rgba(232,80,27,.32); cursor: pointer; font-family: Montserrat, Arial, sans-serif; font-size: 18px; font-weight: 800; transition: background .2s ease, transform .2s ease, opacity .2s ease; }
+  .young-form-submit:hover { background: #1B3A6B; transform: translateY(-2px); }
+  .young-form-submit:disabled { cursor: wait; opacity: .68; transform: none; }
+  .young-form-message { margin: 0; color: #B3261E; font-size: 14px; font-weight: 700; text-align: center; }
+  .young-form-honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+  .young-form-done[hidden], .young-form-message[hidden] { display: none !important; }
+  @media (max-width: 640px) {
+    .young-form { grid-template-columns: 1fr; gap: 20px; }
+    .young-form-field--full, .young-form-actions { grid-column: auto; }
+    .young-form-submit { width: 100%; padding: 18px 24px; }
+  }
+  .mobile-cta-bar { display: none; }
+  @media (max-width: 900px) {
+    .mobile-cta-bar {
+      position: fixed;
+      z-index: 130;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .mobile-cta-call {
+      flex: 0 0 auto;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #FFFFFF;
+      color: #1B3A6B;
+      box-shadow: 0 10px 22px rgba(6,31,72,.28);
+    }
+    .mobile-cta-call:hover { color: #E8501B; }
+    .mobile-cta-call .material-symbols-rounded { font-size: 26px; }
+    .mobile-cta-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: #E03A1B;
+      color: #FFFFFF;
+      font-family: Montserrat, Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(196,42,29,.34);
+    }
+    .mobile-cta-main:hover { color: #FFFFFF; }
+    .site-page { padding-bottom: 92px; }
+    .zalo-floating { right: 14px; bottom: 92px; width: 72px; height: 72px; border-radius: 22px; }
+  }
+  .ye-hero { position: relative; overflow: hidden; background: #01429A; }
+  .ye-hero-stage { position: relative; width: 100%; min-height: min(760px, 50vw); margin: 0 auto; overflow: hidden; }
+  .ye-hero-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; pointer-events: none; user-select: none; }
+  .ye-hero-grid { position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; padding: clamp(24px, 2.6vw, 38px) clamp(20px, 3vw, 46px) clamp(28px, 3vw, 44px); display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.14fr); gap: clamp(16px, 2vw, 30px); align-items: center; }
+  .ye-hero-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 1.15vw, 16px); }
+  .ye-hero-title { width: min(100%, 400px); margin: 0; line-height: 0; }
+  .ye-hero-title img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(33,64,130,.16)); }
+  .ye-hero-description { width: 100%; max-width: 590px; color: #33404F; font-family: "Open Sans", Calibri, Helvetica, sans-serif; font-size: clamp(14px, 1.22vw, 17.5px); font-weight: 600; line-height: 1.62; text-align: left; text-wrap: pretty; }
+  .ye-hero-description-icon { display: none; }
+  .ye-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2px; animation: heroCtaFloat 4.8s ease-in-out infinite; }
+  .ye-hero-cta { display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; border-radius: 14px; font-family: Montserrat, Arial, sans-serif; font-size: clamp(13px, 1.05vw, 16px); font-weight: 700; line-height: 1.15; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  .ye-hero-cta .material-symbols-rounded { font-size: 20px; opacity: .8; }
+  .ye-hero-cta--primary { background: linear-gradient(135deg, #F2661F, #E8501B); color: #FFFFFF; box-shadow: 0 12px 24px rgba(232,80,27,.28); }
+  .ye-hero-cta--primary:hover { color: #FFFFFF; transform: translateY(-3px); box-shadow: 0 16px 30px rgba(232,80,27,.36); }
+  .ye-hero-cta--secondary { background: #FFFFFF; color: #E8501B; box-shadow: inset 0 0 0 1.6px #F2A183, 0 10px 20px rgba(33,64,130,.1); }
+  .ye-hero-cta--secondary:hover { color: #E8501B; transform: translateY(-3px); box-shadow: inset 0 0 0 1.6px #E8501B, 0 14px 26px rgba(33,64,130,.16); }
+  .ye-hero-accred { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 20px); width: 100%; max-width: 590px; margin-top: 4px; padding: 12px 22px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 14px 30px rgba(33,64,130,.12); }
+  .ye-hero-accred-seal { flex: 0 0 auto; width: clamp(58px, 5.2vw, 76px); height: auto; display: block; object-fit: contain; }
+  .ye-hero-accred-text { min-width: 0; font-family: Montserrat, Arial, sans-serif; color: #1B3A6B; }
+  .ye-hero-accred-text strong { display: block; font-size: clamp(12px, 1.05vw, 15.5px); font-weight: 800; line-height: 1.3; text-transform: uppercase; }
+  .ye-hero-accred-text em { display: block; margin-top: 5px; color: #5A6675; font-size: clamp(11px, .92vw, 14px); font-style: italic; font-weight: 600; line-height: 1.3; }
+  .ye-hero-media { position: relative; min-width: 0; }
+  .ye-hero-visual { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 18px 30px rgba(33,64,130,.16)); }
+  @media (min-width: 1081px) {
+    .ye-hero-visual { width: 120%; max-width: none; margin: -3% -5% -7% -15%; }
+  }
+  .ye-hero-features { position: absolute; z-index: 5; right: -2%; bottom: 6%; display: flex; flex-direction: column; gap: 10px; width: min(66%, 300px); }
+  .ye-hero-feature { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 14px 28px rgba(33,64,130,.18); font-family: Montserrat, Arial, sans-serif; font-size: clamp(10.5px, .88vw, 13px); font-weight: 700; line-height: 1.3; color: #214082; text-wrap: pretty; }
+  .ye-hero-feature .material-symbols-rounded { flex: 0 0 auto; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #FFFFFF; font-size: 20px; }
+  .ye-hero-feature--pron .material-symbols-rounded { background: #E8501B; }
+  .ye-hero-feature--cefr .material-symbols-rounded { background: #1D6FD0; }
+  @media (max-width: 1080px) {
+    .ye-hero-features { position: static; width: 100%; }
+    .ye-hero-media { display: flex; flex-direction: column; gap: 12px; }
+    .ye-hero-visual { order: -1; }
+  }
+  @media (max-width: 900px) {
+    .ye-hero-features { display: none; }
+  }
+  @media (max-width: 820px) {
+    .ye-hero-stage { min-height: 0; }
+    .ye-hero-grid { grid-template-columns: 1fr; }
+    .ye-hero-copy { align-items: center; text-align: center; }
+    .ye-hero-description { text-align: center; }
+    .ye-hero-accred { padding: 12px 16px; }
+    .ye-hero-actions { justify-content: center; }
+  }
+  .ye-trust { height: 190px; box-sizing: border-box; background: #01429A; color: #FFFFFF; padding: 36px 32px 34px; position: relative; }
+  .ye-trust-inner { width: min(1030px, 100%); height: 100%; margin: 0 auto; display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: 38px; align-items: center; }
+  .ye-trust h2 { font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.25; margin: 0; letter-spacing: -.02em; }
+  .ye-trust-number { font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 42px; line-height: 1; white-space: nowrap; }
+  .ye-trust-label { font-size: 12px; color: rgba(255,255,255,.78); margin-top: 8px; line-height: 1.4; }
+  .ye-pain { position: relative; overflow: hidden; padding: 80px 32px 58px; background: #CAEAFB url("uploads/pain-section-background.jpg") center top / cover no-repeat; }
+  .ye-pain-head { position: relative; z-index: 1; max-width: 1216px; margin: 0 auto clamp(34px, 4vw, 54px); text-align: center; }
+  .ye-pain-head h2 { margin: 0; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: clamp(14px, 1.4vw, 19px); letter-spacing: .16em; line-height: 1.3; color: #1B3A6B; }
+  .ye-pain-head p { max-width: none; margin: 12px auto 0; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: clamp(20px, 2.7vw, 38px); letter-spacing: -.02em; line-height: 1.2; color: #E8501B; text-transform: uppercase; }
+  @media (max-width: 720px) { .ye-pain-head p br.ye-pain-break { display: none; } }
+  .ye-pain-inner { position: relative; z-index: 1; max-width: 1216px; margin: 0 auto; display: grid; grid-template-columns: 576px 576px; gap: 64px; align-items: center; }
+  .section-mascot { position: absolute; z-index: 3; display: block; height: auto; pointer-events: none; user-select: none; transform-origin: 50% 58%; filter: drop-shadow(0 14px 20px rgba(15,57,112,.2)); animation: mascotBob 4.8s ease-in-out infinite; will-change: transform; }
+  .pain-mascot { top: 8px; right: 4px; width: 88px; animation-delay: -.8s; }
+  .outcomes-mascot { top: 24px; left: 18px; width: 104px; animation-duration: 5.3s; animation-delay: -2.1s; }
+  .teacher-mascot { top: 16px; right: 18px; width: 92px; animation-duration: 4.6s; animation-delay: -1.4s; }
+  .experience-mascot { right: 16px; bottom: 14px; width: 98px; animation-duration: 5.1s; animation-delay: -3s; }
+  .site-page { width: 100%; overflow-x: clip; padding-top: 80px; }
+  .site-header { position: fixed; z-index: 100; top: 0; right: 0; left: 0; height: 80px; background: rgba(255,255,255,.96); box-shadow: 0 8px 24px rgba(27,58,107,.08); backdrop-filter: blur(14px); }
+  .site-header-inner { max-width: 1360px; height: 80px; box-sizing: border-box; margin: 0 auto; padding: 8px 32px; display: flex; align-items: center; gap: 34px; }
+  .site-header-logo { display: flex; width: 96px; height: 62px; flex: 0 0 auto; align-items: center; justify-content: center; overflow: hidden; }
+  .site-header-logo img { display: block; width: 92px; height: auto; }
+  @media (prefers-reduced-motion: reduce) { .ye-hero-actions, .section-mascot, .gift-mascot, .zalo-floating { animation: none !important; } }
+</style>
+</helmet>
+
+<div class="site-page">
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-header-logo" href="#top" aria-label="iSMART Education">
+        <img src="uploads/ismart-2026-logo.png" alt="iSMART Transforming Education — A member of EQuest Education">
+      </a>
+      <nav id="site-nav" class="site-nav" style="display: flex; flex-wrap: wrap; gap: 32px; margin-left: auto;">
+        <a href="#gia-tri" style="font-size: 15px; font-weight: 700; color: #1B3A6B;" style-hover="color: #E8501B;">Giá trị cho con</a>
+        <a href="#lo-trinh" style="font-size: 15px; font-weight: 700; color: #1B3A6B;" style-hover="color: #E8501B;">Lộ trình</a>
+        <a href="#giao-vien" style="font-size: 15px; font-weight: 700; color: #1B3A6B;" style-hover="color: #E8501B;">Giáo viên</a>
+        <a href="#trai-nghiem" style="font-size: 15px; font-weight: 700; color: #1B3A6B;" style-hover="color: #E8501B;">Trải nghiệm học</a>
+      </nav>
+      <div class="site-header-actions" style="display: flex; align-items: center; gap: 18px; flex-shrink: 0;">
+        <a href="tel:0967417895" style="font-size: 15px; font-weight: 700; color: #1B3A6B; white-space: nowrap;" style-hover="color: #E8501B;">Gọi tư vấn 0967417895</a>
+        <a href="#dang-ky" style="background: #E8501B; color: #FFFFFF; font-weight: 800; font-size: 15px; padding: 14px 26px; border-radius: 999px; white-space: nowrap;" style-hover="background: #1B3A6B; color: #FFFFFF;">Đánh giá năng lực</a>
+      </div>
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu điều hướng"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section id="top" class="ye-hero">
+    <div class="ye-hero-stage">
+      <img class="ye-hero-background" src="uploads/hero-background-2.jpg" fetchpriority="high" decoding="async" alt="">
+
+      <div class="ye-hero-grid">
+        <div class="ye-hero-copy">
+          <h1 class="ye-hero-title" aria-label="iLEAD — Learn today, Lead tomorrow">
+            <img src="uploads/ilead-lockup.png" width="538" height="328" alt="iLEAD — Learn today, Lead tomorrow">
+          </h1>
+
+          <div class="ye-hero-description">
+            <span class="material-symbols-rounded ye-hero-description-icon" aria-hidden="true">play_arrow</span>
+            <span>Chương trình tiếng Anh trực tuyến theo chuẩn đầu ra quốc tế giúp học sinh tiểu học xây dựng nền tảng tiếng Anh vững chắc, tự tin giao tiếp và sẵn sàng dẫn lối tương lai.</span>
+          </div>
+
+          <div class="ye-hero-actions">
+            <a class="ye-hero-cta ye-hero-cta--primary" href="#dang-ky">Đánh giá năng lực<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></a>
+            <a class="ye-hero-cta ye-hero-cta--secondary" href="#dang-ky">Tư vấn lộ trình học tập cá nhân hoá<span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></a>
+          </div>
+
+          <div class="ye-hero-accred">
+            <img class="ye-hero-accred-seal" src="uploads/cognia-seal.png" width="240" height="203" decoding="async" alt="Con dấu kiểm định Cognia — NCA CASI, NWAC, SACS CASI">
+            <div class="ye-hero-accred-text">
+              <strong>Đạt kiểm định của tổ chức Cognia, Hoa Kỳ</strong>
+              <em>Tổ chức kiểm định quốc tế hàng đầu trên thế giới</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="ye-hero-media">
+          <img class="ye-hero-visual" src="uploads/ilead-hero-visual.png" width="937" height="876" fetchpriority="high" decoding="async" alt="Học sinh tham gia lớp học trực tuyến iLEAD">
+
+          <div class="ye-hero-features">
+            <div class="ye-hero-feature ye-hero-feature--pron">
+              <span class="material-symbols-rounded" aria-hidden="true">mic</span>
+              <span>Luyện phát âm chuẩn bản xứ</span>
+            </div>
+            <div class="ye-hero-feature ye-hero-feature--cefr">
+              <span class="material-symbols-rounded" aria-hidden="true">workspace_premium</span>
+              <span>Chuẩn đầu ra quốc tế theo Khung tham chiếu Châu Âu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ye-trust">
+    <div class="ye-trust-inner">
+      <h2>Đồng hành cùng thế hệ<br>học sinh Việt Nam</h2>
+      <div><div class="ye-trust-number" style="color: #F5A623;">15 năm</div><div class="ye-trust-label">kinh nghiệm triển khai giáo dục Tiếng Anh</div></div>
+      <div><div class="ye-trust-number" style="color: #4AACCE;">700+</div><div class="ye-trust-label">trường đối tác trên toàn quốc</div></div>
+      <div><div class="ye-trust-number" style="color: #7AB648;">200.000+</div><div class="ye-trust-label">học sinh trong hệ sinh thái iSMART</div></div>
+    </div>
+  </section>
+
+  <section class="ye-pain">
+    <img class="section-mascot pain-mascot" src="uploads/mascot-pose-3.png" loading="lazy" alt="" aria-hidden="true">
+
+    <div class="ye-pain-head">
+      <h2>ĐỪNG BỎ LỠ NHỮNG NĂM TIỂU HỌC</h2>
+      <p>Giai đoạn vàng để con xây nền tiếng Anh vững chắc,<br class="ye-pain-break">hình thành phản xạ và tự tin giao tiếp.</p>
+    </div>
+
+    <div class="ye-pain-inner">
+
+      <div style="position: relative; padding: 0 0 40px 20px;">
+        <div style="position: absolute; top: -18px; left: 44px; width: 130px; height: 46px; background: rgba(226,203,150,.65); border-radius: 3px; transform: rotate(-8deg); z-index: 3;"></div>
+        <div style="position: relative; background: #FFFFFF; border-radius: 34px 26px 32px 28px; padding: 16px; box-shadow: 0 30px 60px rgba(27,58,107,.16);">
+          <div style="border-radius: 26px 20px 24px 22px; overflow: hidden; background: url(&quot;./hf_20260808_184654_fe415476-a6fc-4a3c-a5-msmo8p5z-thto.png&quot;) center / cover no-repeat; aspect-ratio: 1 / 1.02; display: flex; align-items: center; justify-content: center">
+            
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; align-items: center; gap: 22px; background: #FFFFFF; border-radius: 6px; padding: 22px 28px; box-shadow: 0 14px 30px rgba(27,58,107,.09); transition: transform .25s ease;" style-hover="transform: translateX(6px);">
+            <span style="width: 54px; height: 54px; border-radius: 50%; background: #E8501B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 19px; flex-shrink: 0;">01</span>
+            <p style="font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: #1B3A6B; margin: 0; text-wrap: pretty;">Con học nhiều nhưng ngại nói, sợ sai trong giao tiếp.</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 22px; background: #FFFFFF; border-radius: 6px; padding: 22px 28px; box-shadow: 0 14px 30px rgba(27,58,107,.09); transition: transform .25s ease;" style-hover="transform: translateX(6px);">
+            <span style="width: 54px; height: 54px; border-radius: 50%; background: #4AACCE; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 19px; flex-shrink: 0;">02</span>
+            <p style="font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: #1B3A6B; margin: 0; text-wrap: pretty;">Con học nhưng không rõ trình độ, năng lực.</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 22px; background: #FFFFFF; border-radius: 6px; padding: 22px 28px; box-shadow: 0 14px 30px rgba(27,58,107,.09); transition: transform .25s ease;" style-hover="transform: translateX(6px);">
+            <span style="width: 54px; height: 54px; border-radius: 50%; background: #7AB648; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 19px; flex-shrink: 0;">03</span>
+            <p style="font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: #1B3A6B; margin: 0; text-wrap: pretty;">Con học nhưng không rõ lộ trình, mục tiêu.</p>
+          </div>
+        </div>
+
+        <p style="font-size: clamp(16px, 1.4vw, 19px); line-height: 1.8; color: #1B3A6B; margin: clamp(28px, 3vw, 40px) 0 0; background: #FED205; border-left: 5px solid #4AACCE; border-radius: 34px; padding: 26px 30px; text-wrap: pretty;"><span style="font-family: Montserrat, Arial, sans-serif; font-weight: 800;">iLEAD</span> giúp con hiểu rõ năng lực, học theo lộ trình chuẩn đầu ra quốc tế và từng bước hình thành phản xạ giao tiếp tự tin, ba mẹ luôn biết con đang ở đâu và sẽ đi đến đâu.</p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #gia-tri {
+      padding: 75px 32px 66px;
+      scroll-margin-top: 88px;
+      background: #012B66 url("uploads/figma-outcomes-background.png") center / cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    #gia-tri .outcomes-inner {
+      position: relative;
+      max-width: 1216px;
+      margin: 0 auto;
+    }
+    #gia-tri .outcomes-heading {
+      text-align: center;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    #gia-tri .outcomes-board {
+      display: block;
+      position: relative;
+      height: 761px;
+      margin-top: 16px;
+    }
+    #gia-tri .outcome-card {
+      position: absolute;
+      z-index: 4;
+      box-sizing: border-box;
+      background: #FFF9EE;
+      border-radius: 5px;
+      padding: 26px 24px 24px;
+      box-shadow: 0 18px 40px rgba(2, 20, 49, .32);
+      transition: box-shadow .28s ease;
+      transform-origin: center;
+    }
+    #gia-tri .outcome-card:hover {
+      box-shadow: 0 24px 48px rgba(2, 20, 49, .4);
+    }
+    @keyframes outcomeGentleShake {
+      0%, 18%, 100% { translate: 0 0; rotate: 0deg; }
+      3% { translate: -1px 0; rotate: -.18deg; }
+      6% { translate: 1px 0; rotate: .18deg; }
+      9% { translate: -1px 0; rotate: -.12deg; }
+      12% { translate: 1px 0; rotate: .12deg; }
+      15% { translate: 0 0; rotate: 0deg; }
+    }
+    #gia-tri.outcomes-in-view .outcome-card {
+      animation: outcomeGentleShake 4.8s ease-in-out infinite;
+      animation-delay: var(--shake-delay, 0s);
+      will-change: translate, rotate;
+    }
+    #gia-tri .outcome-card-01 { --shake-delay: 0s; }
+    #gia-tri .outcome-card-02 { --shake-delay: .18s; }
+    #gia-tri .outcome-card-03 { --shake-delay: .36s; }
+    #gia-tri .outcome-card-04 { --shake-delay: .54s; }
+    #gia-tri .outcome-card-05 { --shake-delay: .72s; }
+    #gia-tri .outcome-card h3 {
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      line-height: 1.34;
+      color: #123B78;
+      margin: 10px 0 0;
+      text-wrap: pretty;
+    }
+    #gia-tri .outcome-card p {
+      font-size: 14px;
+      line-height: 1.58;
+      color: #5C5648;
+      margin: 10px 0 0;
+      text-wrap: pretty;
+    }
+    #gia-tri .outcome-number {
+      display: block;
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+    #gia-tri .outcome-marker {
+      position: absolute;
+      top: -22px;
+      right: -18px;
+      left: auto;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 5px solid #FFFFFF;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .2);
+    }
+    #gia-tri .outcome-card-01 { left: 0; top: 32px; width: 300px; min-height: 245px; border-right: 10px solid #25A9B8; transform: rotate(-7.84deg); }
+    #gia-tri .outcome-card-02 { right: 0; top: 55px; width: 320px; min-height: 249px; border-right: 10px solid #FF641E; transform: rotate(1.2deg); }
+    #gia-tri .outcome-card-03 { right: 10px; top: 393px; width: 320px; min-height: 223px; border-right: 10px solid #7DBB2D; transform: rotate(1deg); }
+    #gia-tri .outcome-card-04 { left: 0; top: 363px; width: 300px; min-height: 249px; border-right: 10px solid #FFC52E; transform: rotate(-1deg); }
+    #gia-tri .outcome-card-05 { left: 50%; top: 532px; width: 420px; min-height: 201px; border-right: 10px solid #FF715F; transform: translateX(-50%) rotate(-.7deg); }
+    #gia-tri .outcome-photo {
+      position: relative;
+      z-index: 2;
+      box-sizing: border-box;
+      background: #FFFFFF;
+      padding: 14px 14px 30px;
+      border-radius: 8px;
+      box-shadow: 0 22px 48px rgba(2, 20, 49, .38);
+    }
+    #gia-tri .outcome-photo-01 {
+      display: none;
+    }
+    #gia-tri .outcome-photo-02 {
+      position: absolute;
+      left: 50%;
+      top: 66px;
+      width: 520px;
+      height: 401px;
+      transform: translateX(-50%) rotate(6.94deg);
+      z-index: 3;
+    }
+    #gia-tri .outcome-photo-02 img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 3px; }
+    #gia-tri .outcome-photo-blank {
+      width: 100%;
+      height: 100%;
+      border-radius: 3px;
+      background: #173F78;
+      border: 1px solid rgba(255, 255, 255, .13);
+    }
+    @media (max-width: 1160px) {
+      #gia-tri .outcomes-board {
+        grid-template-columns: 240px minmax(460px, 1fr) 250px;
+        column-gap: 20px;
+      }
+      #gia-tri .outcome-card { padding: 22px 20px 20px; }
+      #gia-tri .outcome-card h3 { font-size: 17px; }
+      #gia-tri .outcome-card p { font-size: 13px; }
+      #gia-tri .outcome-photo-01,
+      #gia-tri .outcome-photo-02 { height: 390px; }
+      #gia-tri .outcome-card-05 { width: min(100%, 370px); }
+    }
+    @media (max-width: 980px) {
+      #gia-tri .outcomes-board {
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+          "card01 photo01"
+          "card02 photo01"
+          "photo02 card03"
+          "card04 photo02"
+          "card05 card05";
+        gap: 24px;
+        align-items: stretch;
+        max-width: 760px;
+        margin: 44px auto 0;
+      }
+      #gia-tri .outcome-card,
+      #gia-tri .outcome-photo {
+        position: relative;
+        inset: auto;
+        width: auto;
+        height: auto;
+        transform: none;
+      }
+      #gia-tri .outcome-card-01 { grid-area: card01; }
+      #gia-tri .outcome-card-02 { grid-area: card02; }
+      #gia-tri .outcome-card-03 { grid-area: card03; }
+      #gia-tri .outcome-card-04 { grid-area: card04; }
+      #gia-tri .outcome-card-05 { grid-area: card05; width: min(100%, 360px); justify-self: center; }
+      #gia-tri .outcome-photo-01 { grid-area: photo01; min-height: 350px; }
+      #gia-tri .outcome-photo-02 { grid-area: photo02; min-height: 350px; }
+    }
+    @media (max-width: 680px) {
+      #gia-tri { padding: 48px 18px 56px; }
+      #gia-tri .outcomes-board {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "card01"
+          "photo01"
+          "card02"
+          "photo02"
+          "card03"
+          "card04"
+          "card05";
+        gap: 26px;
+      }
+      #gia-tri .outcome-card,
+      #gia-tri .outcome-card-05 { width: 100%; }
+      #gia-tri .outcome-photo-01,
+      #gia-tri .outcome-photo-02 { min-height: 270px; }
+      #gia-tri .outcome-marker { right: 18px; left: auto; top: -20px; width: 56px; height: 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #gia-tri.outcomes-in-view .outcome-card { animation: none; }
+    }
+  </style>
+  <section id="gia-tri">
+    <img class="section-mascot outcomes-mascot" src="uploads/mascot-pose-4.png" loading="lazy" alt="" aria-hidden="true">
+    <div class="outcomes-inner">
+      <div class="outcomes-heading">
+        <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 32px; letter-spacing: .077em; color: #F2762F;">HỌC ĐỂ KHÁM PHÁ – HỌC ĐỂ TỰ TIN</div>
+        <h2 style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 53.76px; color: #FFFFFF; margin: 10px 0 0; letter-spacing: -.03em; line-height: 1.08; text-transform: uppercase;">Con học được gì sau khóa học</h2>
+        <p style="font-size: 17.92px; line-height: 1.65; color: rgba(255,255,255,.82); margin: 10px auto 0; max-width: 996px; text-wrap: pretty;">Mỗi giờ học là một bước tiến vững chắc – giúp con làm chủ tiếng Anh, mở rộng tư duy và sẵn sàng hội nhập quốc tế.</p>
+      </div>
+
+      <div class="outcomes-board">
+        <article class="outcome-card outcome-card-01">
+          <span class="outcome-marker" style="background: #25A9B8;"></span>
+          <span class="outcome-number" style="color: #25A9B8;">CEFR</span>
+          <h3>Có lộ trình học rõ ràng, chuẩn đầu ra quốc tế</h3>
+          <p>Phát triển toàn diện 4 kỹ năng Nghe – Nói – Đọc – Viết theo khung CEFR, cùng hệ thống đánh giá thường xuyên bám sát tiến độ.</p>
+        </article>
+
+        <div class="outcome-photo outcome-photo-01" data-image-slot="gia-tri-01" aria-label="Vị trí ảnh minh họa thứ nhất, chờ bổ sung">
+          <div class="outcome-photo-blank"></div>
+        </div>
+
+        <article class="outcome-card outcome-card-02">
+          <span class="outcome-marker" style="background: #FF641E;"></span>
+          <span class="outcome-number" style="color: #FF641E;">SKILL</span>
+          <h3>Học theo giáo trình chuẩn quốc tế, phát triển năng lực toàn diện</h3>
+          <p>Tập trung nâng cao khả năng giao tiếp và phản xạ tiếng Anh qua các hoạt động học tập tích cực, chủ động.</p>
+        </article>
+
+        <article class="outcome-card outcome-card-04">
+          <span class="outcome-marker" style="background: #FFC52E;"></span>
+          <span class="outcome-number" style="color: #D9930F;">THINK</span>
+          <h3>Phát triển tư duy phản biện &amp; phản xạ chủ động</h3>
+          <p>Rèn khả năng dùng tiếng Anh để phân tích, giải quyết vấn đề và hình thành phản xạ ngôn ngữ tự nhiên.</p>
+        </article>
+
+        <div class="outcome-photo outcome-photo-02">
+          <img src="uploads/figma-outcomes-student.png" loading="lazy" decoding="async" alt="Học sinh tham gia lớp học trực tuyến">
+        </div>
+
+        <article class="outcome-card outcome-card-03">
+          <span class="outcome-marker" style="background: #7DBB2D;"></span>
+          <span class="outcome-number" style="color: #6BA524;">AI</span>
+          <h3>Sử dụng công nghệ AI &amp; hệ sinh thái số 24/7</h3>
+          <p>Ứng dụng AI luyện phát âm chuẩn bản xứ tại nhà, cùng hệ thống LMS 24/7 duy trì mạch học tập mọi lúc, mọi nơi.</p>
+        </article>
+
+        <article class="outcome-card outcome-card-05">
+          <span class="outcome-marker" style="background: #FF715F;"></span>
+          <span class="outcome-number" style="color: #FF715F;">READY</span>
+          <h3>Sẵn sàng chinh phục chứng chỉ quốc tế</h3>
+          <p>Trang bị đầy đủ kiến thức và kỹ năng để con tự tin tham gia các kỳ thi đánh giá năng lực quốc tế.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #lo-trinh .ye-sub { max-width: none; white-space: nowrap; font-size: clamp(14px, 1.35vw, 17px); }
+    #lo-trinh .ye-cards { align-items: end; gap: 22px; }
+    #lo-trinh .ye-card { margin-top: 34px; display: flex; flex-direction: column; padding: 26px 16px 18px; transform: none; }
+    #lo-trinh .ye-c1 { margin-bottom: 0; color: #E8501B; }
+    #lo-trinh .ye-c2 { margin-bottom: 26px; color: #5F9236; }
+    #lo-trinh .ye-c3 { margin-bottom: 52px; color: #4AACCE; }
+    #lo-trinh .ye-c4 { margin-bottom: 78px; color: #1B3A6B; }
+    #lo-trinh .ye-card:hover { transform: translateY(-10px); }
+    #lo-trinh .ye-card { cursor: pointer; }
+    #lo-trinh .ye-card-link { position: absolute; inset: 0; z-index: 5; border-radius: inherit; }
+    #lo-trinh .ye-card-link:focus-visible { outline: 3px solid #F5A623; outline-offset: 3px; }
+    #lo-trinh .ye-card-more { display: block; margin-top: 12px; font-family: Montserrat, Arial, sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: currentColor; opacity: .85; transition: opacity .2s ease; }
+    #lo-trinh .ye-card-more i { font-style: normal; display: inline-block; transition: transform .2s ease; }
+    #lo-trinh .ye-card:hover .ye-card-more { opacity: 1; }
+    #lo-trinh .ye-card:hover .ye-card-more i { transform: translateX(3px); }
+    #lo-trinh .ye-tab { font-size: 15px; letter-spacing: .06em; padding: 8px 14px 11px; }
+    #lo-trinh .ye-step { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 6px 0 16px; }
+    #lo-trinh .ye-card__title { margin: 0; font-size: 27px; line-height: 1; letter-spacing: -.01em; }
+    #lo-trinh .ye-card__title small { display: block; margin-bottom: 4px; font-size: 10px; font-weight: 800; letter-spacing: .18em; color: #8C8577; }
+    #lo-trinh .ye-bars { display: flex; align-items: flex-end; gap: 3px; height: 26px; flex: 0 0 auto; }
+    #lo-trinh .ye-bars span { width: 7px; border-radius: 2px; background: currentColor; opacity: .22; }
+    #lo-trinh .ye-bars span:nth-child(1) { height: 30%; }
+    #lo-trinh .ye-bars span:nth-child(2) { height: 53%; }
+    #lo-trinh .ye-bars span:nth-child(3) { height: 76%; }
+    #lo-trinh .ye-bars span:nth-child(4) { height: 100%; }
+    #lo-trinh .ye-card.is-1 .ye-bars span:nth-child(-n+1),
+    #lo-trinh .ye-card.is-2 .ye-bars span:nth-child(-n+2),
+    #lo-trinh .ye-card.is-3 .ye-bars span:nth-child(-n+3),
+    #lo-trinh .ye-card.is-4 .ye-bars span:nth-child(-n+4) { opacity: 1; }
+    #lo-trinh .ye-photo { aspect-ratio: 5 / 3; }
+    #lo-trinh .ye-io { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(120,95,55,.32); }
+    #lo-trinh .ye-io div { flex: 1 1 0; min-width: 0; text-align: center; font-family: Montserrat, Arial, sans-serif; }
+    #lo-trinh .ye-io small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .12em; color: #8C8577; text-transform: uppercase; }
+    #lo-trinh .ye-io b { display: block; margin-top: 3px; font-size: 14px; font-weight: 800; color: #3B3B3B; }
+    #lo-trinh .ye-io .ye-io-out b { color: currentColor; }
+    #lo-trinh .ye-io-arrow { flex: 0 0 auto; font-size: 17px; line-height: 1; color: currentColor; }
+    @media (max-width: 1160px) { #lo-trinh .ye-sub { white-space: normal; } }
+    @media (max-width: 1000px) {
+      #lo-trinh .ye-c1, #lo-trinh .ye-c2, #lo-trinh .ye-c3, #lo-trinh .ye-c4 { margin-bottom: 0; }
+      #lo-trinh .ye-card { margin-top: 40px; }
+    }
+  </style>
+  <section id="lo-trinh" class="ye-section">
+    <div class="ye-wrap">
+      <header class="ye-head">
+        <svg class="ye-postmark" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="40" cy="42" r="30" stroke-dasharray="3 4"/><circle cx="40" cy="42" r="24"/><path d="M28 44l24-9-6 9 6 9-24-9z" fill="currentColor" stroke="none"/><path d="M74 28c6-4 12 4 18 0s12 4 18 0M74 42c6-4 12 4 18 0s12 4 18 0M74 56c6-4 12 4 18 0s12 4 18 0" stroke-linecap="round"/></svg>
+        <p class="ye-eyebrow">Lộ trình học</p>
+        <h2 class="ye-title">4 chặng khám phá – 1 đích đến tự tin</h2>
+        <p class="ye-sub">Mỗi chặng là một bậc tiến bộ, giúp con xây nền tảng chắc chắn trước khi vươn tới mục tiêu cao hơn.</p>
+      </header>
+      <div class="ye-book">
+        <span class="ye-spine"></span><span class="ye-tape ye-tape--l"></span><span class="ye-tape ye-tape--r"></span>
+        <div class="ye-doodles" aria-hidden="true">
+          <svg style="top:36px;left:34px;width:70px" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 10l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7zM50 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/><path d="M8 44c8-6 14-2 20-8" stroke-dasharray="3 4"/></svg>
+          <svg style="top:44px;right:38px;width:80px" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 16l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6zM58 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z"/></svg>
+          <svg style="bottom:150px;left:47%;width:56px" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 26L50 6 34 48l-8-16-22-6zM26 32L50 6"/></svg>
+        </div>
+        <div class="ye-trail" aria-hidden="true"><svg viewBox="0 0 1000 150" preserveAspectRatio="none"><path d="M40 128 C130 150 180 128 232 104M266 100 C350 120 400 100 470 82M508 80 C590 100 640 78 706 60M742 58 C820 76 870 52 940 34" fill="none" stroke="#E8501B" stroke-width="4" stroke-dasharray="11 11" stroke-linecap="round"/><path d="M470 82l-22 11 4-12-9-8zM706 60l-22 11 4-12-9-8zM940 34l-22 11 4-12-9-8z" fill="#E8501B"/></svg></div>
+        <div class="ye-cards">
+          <article class="ye-card ye-c1 is-1">
+            <a class="ye-card-link" href="chuong-trinh/ilead-1/" data-ilead-program="ilead-1" aria-label="Xem chi tiết chương trình iLEAD 1"></a>
+            <span class="ye-tab">iLEAD 1</span>
+            <div class="ye-step">
+              <h3 class="ye-card__title"><small>Trình độ</small>PRE-A1</h3>
+              <div class="ye-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="ye-photo"><img src="uploads/roadmap-1.jpg" alt="Học viên iLEAD 1"></div>
+            <div class="ye-io"><div><small>Đầu vào</small><b>Beginner</b></div><span class="ye-io-arrow" aria-hidden="true">→</span><div class="ye-io-out"><small>Đầu ra</small><b>Pre-A1</b></div></div>
+            <span class="ye-card-more" aria-hidden="true">Xem chi tiết chương trình <i>→</i></span>
+          </article>
+          <article class="ye-card ye-c2 is-2">
+            <a class="ye-card-link" href="chuong-trinh/ilead-2/" data-ilead-program="ilead-2" aria-label="Xem chi tiết chương trình iLEAD 2"></a>
+            <span class="ye-tab">iLEAD 2</span>
+            <div class="ye-step">
+              <h3 class="ye-card__title"><small>Trình độ</small>A1</h3>
+              <div class="ye-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="ye-photo"><img src="uploads/roadmap-2.jpg" alt="Học viên iLEAD 2"></div>
+            <div class="ye-io"><div><small>Đầu vào</small><b>Pre-A1</b></div><span class="ye-io-arrow" aria-hidden="true">→</span><div class="ye-io-out"><small>Đầu ra</small><b>A1</b></div></div>
+            <span class="ye-card-more" aria-hidden="true">Xem chi tiết chương trình <i>→</i></span>
+          </article>
+          <article class="ye-card ye-c3 is-3">
+            <a class="ye-card-link" href="chuong-trinh/ilead-3/" data-ilead-program="ilead-3" aria-label="Xem chi tiết chương trình iLEAD 3"></a>
+            <span class="ye-tab">iLEAD 3</span>
+            <div class="ye-step">
+              <h3 class="ye-card__title"><small>Trình độ</small>A2</h3>
+              <div class="ye-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="ye-photo"><img src="uploads/roadmap-3.jpg" alt="Học viên iLEAD 3"></div>
+            <div class="ye-io"><div><small>Đầu vào</small><b>A1</b></div><span class="ye-io-arrow" aria-hidden="true">→</span><div class="ye-io-out"><small>Đầu ra</small><b>A2</b></div></div>
+            <span class="ye-card-more" aria-hidden="true">Xem chi tiết chương trình <i>→</i></span>
+          </article>
+          <article class="ye-card ye-c4 is-4">
+            <a class="ye-card-link" href="chuong-trinh/ilead-4/" data-ilead-program="ilead-4" aria-label="Xem chi tiết chương trình iLEAD 4"></a>
+            <span class="ye-tab">iLEAD 4</span>
+            <div class="ye-step">
+              <h3 class="ye-card__title"><small>Trình độ</small>PRE-B1</h3>
+              <div class="ye-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="ye-photo"><img src="uploads/roadmap-4.jpg" alt="Học viên iLEAD 4"></div>
+            <div class="ye-io"><div><small>Đầu vào</small><b>A2</b></div><span class="ye-io-arrow" aria-hidden="true">→</span><div class="ye-io-out"><small>Đầu ra</small><b>Pre-B1</b></div></div>
+            <span class="ye-card-more" aria-hidden="true">Xem chi tiết chương trình <i>→</i></span>
+          </article>
+        </div>
+        <div class="ye-mascot"><img src="uploads/POSE-5.png" loading="lazy" decoding="async" alt=""></div>
+      </div>
+      <div class="ye-ribbon"><span class="ye-pin">📍</span>ĐÍCH ĐẾN: NỀN TẢNG TIẾNG ANH VỮNG VÀNG<span class="ye-dot">•</span>TỰ TIN HỘI NHẬP</div>
+    </div>
+  </section>
+
+  <style>
+    #aces-cycle {
+      background: #FBF6EA url("uploads/figma-aces-background.png") center / cover no-repeat;
+      padding: 48px 24px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    #aces-cycle .aces-inner {
+      position: relative;
+      max-width: 1156px;
+      margin: 0 auto;
+    }
+    #aces-cycle .aces-intro {
+      text-align: center;
+      max-width: 1013px;
+      margin: 0 auto;
+    }
+    #aces-cycle .aces-stage {
+      display: grid;
+      grid-template-columns: 244px minmax(668px, 1fr) 244px;
+      grid-template-rows: repeat(2, minmax(190px, auto));
+      justify-content: center;
+      align-items: center;
+      column-gap: 0;
+      row-gap: clamp(18px, 2vw, 34px);
+      margin-top: 101px;
+    }
+    #aces-cycle .aces-column {
+      display: contents;
+    }
+    #aces-cycle .aces-point {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      min-width: 0;
+    }
+    #aces-cycle .aces-point-a { grid-column: 1; grid-row: 1; }
+    #aces-cycle .aces-point-s { grid-column: 1; grid-row: 2; }
+    #aces-cycle .aces-point-c { grid-column: 3; grid-row: 1; }
+    #aces-cycle .aces-point-e { grid-column: 3; grid-row: 2; }
+    #aces-cycle .aces-point-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #aces-cycle .aces-letter {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Montserrat, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 27px;
+      flex-shrink: 0;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 0 0 2px currentColor;
+    }
+    #aces-cycle .aces-rule {
+      width: 34px;
+      height: 3px;
+      border-radius: 3px;
+    }
+    #aces-cycle .aces-point p {
+      font-size: 15px;
+      line-height: 1.68;
+      color: #5C5648;
+      margin: 0;
+      max-width: 23em;
+      text-wrap: pretty;
+    }
+    #aces-cycle .aces-visual {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      width: 100%;
+      max-width: 668px;
+      height: auto;
+      display: block;
+      justify-self: center;
+      transform: scale(1.42);
+      transform-origin: center;
+      pointer-events: none;
+    }
+    #aces-cycle .aces-features {
+      background: #00479A;
+      border-radius: 26px;
+      padding: 23px 34px;
+      margin: 50px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+      max-width: 1156px;
+      box-shadow: 0 18px 38px rgba(18, 59, 120, .16);
+    }
+    #aces-cycle .aces-feature {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      min-height: 70px;
+      padding: 0 clamp(18px, 3vw, 48px);
+    }
+    #aces-cycle .aces-feature + .aces-feature {
+      border-left: 1px solid rgba(255, 255, 255, .36);
+    }
+    @media (max-width: 1120px) {
+      #aces-cycle .aces-stage {
+        grid-template-columns: minmax(190px, 230px) minmax(440px, 1fr) minmax(190px, 230px);
+      }
+      #aces-cycle .aces-point p { font-size: 14px; }
+      #aces-cycle .aces-letter { width: 52px; height: 52px; font-size: 24px; }
+    }
+    @media (max-width: 920px) {
+      #aces-cycle .aces-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto auto;
+        gap: 28px 34px;
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      #aces-cycle .aces-visual {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        max-width: 760px;
+        transform: none;
+      }
+      #aces-cycle .aces-point-a { grid-column: 1; grid-row: 2; }
+      #aces-cycle .aces-point-c { grid-column: 2; grid-row: 2; }
+      #aces-cycle .aces-point-s { grid-column: 1; grid-row: 3; }
+      #aces-cycle .aces-point-e { grid-column: 2; grid-row: 3; }
+      #aces-cycle .aces-point p { max-width: none; }
+    }
+    @media (max-width: 680px) {
+      #aces-cycle { padding-left: 18px; padding-right: 18px; }
+      #aces-cycle .aces-stage {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 28px;
+      }
+      #aces-cycle .aces-visual,
+      #aces-cycle .aces-point-a,
+      #aces-cycle .aces-point-c,
+      #aces-cycle .aces-point-e,
+      #aces-cycle .aces-point-s {
+        grid-column: 1;
+      }
+      #aces-cycle .aces-visual { grid-row: 1; width: calc(100% + 18px); max-width: none; transform: scale(1.35); }
+      #aces-cycle .aces-point-a { grid-row: 2; }
+      #aces-cycle .aces-point-c { grid-row: 3; }
+      #aces-cycle .aces-point-e { grid-row: 4; }
+      #aces-cycle .aces-point-s { grid-row: 5; }
+      #aces-cycle .aces-features {
+        grid-template-columns: 1fr;
+        padding: 14px 24px;
+        border-radius: 24px;
+      }
+      #aces-cycle .aces-feature { padding: 20px 4px; min-height: 0; }
+      #aces-cycle .aces-feature + .aces-feature {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, .32);
+      }
+    }
+  </style>
+  <section id="aces-cycle">
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #E8501B, #F5A623, #7AB648, #4AACCE, #1B3A6B, #E8501B);"></div>
+    <div class="aces-inner">
+      <div class="aces-intro">
+        <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: clamp(13px, 1.2vw, 16px); letter-spacing: .16em; color: #E8501B;">ACES LEARNING CYCLE</div>
+        <h2 style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 45.62px; color: #123B78; margin: 14px 0 0; letter-spacing: -.03em; line-height: 1.1; text-wrap: pretty; text-transform: uppercase;">Mô hình học tập liền mạch<br>trước – trong – sau mỗi buổi học</h2>
+        <p style="font-size: clamp(15px, 1.35vw, 18px); line-height: 1.75; color: #5C5648; margin: 18px auto 0; text-wrap: pretty; width: 100%; max-width: 1061px; height: auto; text-align: center;">Hành trình học của con không chỉ giới hạn trong thời gian kết nối với giáo viên. Với mô hình ACES, con được chuẩn bị trước buổi học, tương tác trực tiếp trong lớp, tiếp tục củng cố sau giờ học, luôn có hoạt động phù hợp để duy trì hứng thú và luôn có phụ huynh đồng hành trong quá trình phát triển.</p>
+      </div>
+
+      <div class="aces-stage">
+        <div class="aces-column">
+          <div class="aces-point aces-point-a">
+            <div class="aces-point-head">
+              <span class="aces-letter" style="background: #1D6FD0; color: #1D6FD0;"><span style="color: #FFFFFF;">A</span></span>
+              <div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .08em; color: #1D6FD0;">ACTIVATE</div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 18px; color: #123B78; margin-top: 4px;">Chủ động chuẩn bị</div>
+              </div>
+            </div>
+            <span class="aces-rule" style="background: #1D6FD0;"></span>
+            <p>Trước buổi học, con làm quen với chủ đề, từ vựng và hoạt động khởi động trên hệ thống để bước vào bài học với tâm thế chủ động.</p>
+          </div>
+
+          <div class="aces-point aces-point-s">
+            <div class="aces-point-head">
+              <span class="aces-letter" style="background: #25A9B8; color: #25A9B8;"><span style="color: #FFFFFF;">S</span></span>
+              <div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .08em; color: #25A9B8;">SUPPORT</div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 18px; color: #123B78; margin-top: 4px;">Đồng hành và theo dõi</div>
+              </div>
+            </div>
+            <span class="aces-rule" style="background: #25A9B8;"></span>
+            <p>Ba mẹ được cập nhật chuyên cần, kết quả đánh giá và nội dung con cần cải thiện để đồng hành hiệu quả trong quá trình học.</p>
+          </div>
+        </div>
+
+        <img class="aces-visual" src="uploads/Artboard%201.png" loading="lazy" decoding="async" alt="">
+
+        <div class="aces-column">
+          <div class="aces-point aces-point-c">
+            <div class="aces-point-head">
+              <span class="aces-letter" style="background: #E8501B; color: #E8501B;"><span style="color: #FFFFFF;">C</span></span>
+              <div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .08em; color: #E8501B;">COMMUNICATE</div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 18px; color: #123B78; margin-top: 4px;">Tương tác trực tiếp</div>
+              </div>
+            </div>
+            <span class="aces-rule" style="background: #E8501B;"></span>
+            <p>Trong buổi học, con nghe, nói, thực hành, làm việc nhóm và nhận phản hồi trực tiếp từ giáo viên.</p>
+          </div>
+
+          <div class="aces-point aces-point-e">
+            <div class="aces-point-head">
+              <span class="aces-letter" style="background: #7AB648; color: #7AB648;"><span style="color: #FFFFFF;">E</span></span>
+              <div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .08em; color: #7AB648;">EXTEND</div>
+                <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 18px; color: #123B78; margin-top: 4px;">Củng cố và mở rộng</div>
+              </div>
+            </div>
+            <span class="aces-rule" style="background: #7AB648;"></span>
+            <p>Sau buổi học, con tiếp tục luyện tập trên LMS để củng cố kiến thức, cải thiện nội dung còn hạn chế và duy trì mạch học.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="aces-features">
+        <div class="aces-feature">
+          <span style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .1em; color: #F5A623;">LIVE CLASS</span>
+          <span style="font-size: 16px; color: rgba(255,255,255,.82);">Tương tác cùng giáo viên</span>
+        </div>
+        <div class="aces-feature">
+          <span style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .1em; color: #F5A623;">AI &amp; LMS 24/7</span>
+          <span style="font-size: 16px; color: rgba(255,255,255,.82);">Luyện tập mọi lúc</span>
+        </div>
+        <div class="aces-feature">
+          <span style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: .1em; color: #F5A623;">PARENT CONNECT</span>
+          <span style="font-size: 16px; color: rgba(255,255,255,.82);">Ba mẹ đồng hành</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .teacher-section { position: relative; overflow: hidden; padding: 58px 32px 68px; scroll-margin-top: 88px; background: #EAF7FE; }
+    .teacher-inner { max-width: 1220px; margin: 0 auto; text-align: center; }
+    .teacher-eyebrow { color: #F26522; font-family: Montserrat,Arial,sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .teacher-title { margin: 16px 0 0; color: #1B3A6B; font-family: Montserrat,Arial,sans-serif; font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -.035em; white-space: nowrap; }
+    .teacher-subtitle { margin: 20px 0 0; color: #496887; font-size: 17px; line-height: 1.5; white-space: nowrap; }
+    .teacher-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 48px; }
+    .teacher-card { position: relative; overflow: hidden; min-height: 270px; box-sizing: border-box; padding: 42px 34px 34px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 18px 42px rgba(49,98,138,.12); }
+    .teacher-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: var(--teacher-accent); }
+    .teacher-card::after { content: ""; position: absolute; right: -42px; bottom: -48px; width: 125px; height: 125px; border-radius: 50%; background: color-mix(in srgb,var(--teacher-accent) 12%,white); }
+    .teacher-card-number { position: relative; z-index: 1; color: var(--teacher-accent); font-family: Montserrat,Arial,sans-serif; font-size: 45px; font-weight: 800; line-height: 1; }
+    .teacher-card h3 { position: relative; z-index: 1; margin: 22px auto 0; max-width: 300px; color: #163B73; font-family: Montserrat,Arial,sans-serif; font-size: 18px; font-weight: 800; line-height: 1.38; }
+    .teacher-card-label { position: relative; z-index: 1; display: block; margin-top: 14px; color: #95A1B0; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .teacher-card--blue { --teacher-accent:#3EA6C8; }
+    .teacher-card--orange { --teacher-accent:#F2762F; }
+    .teacher-card--green { --teacher-accent:#79BA37; }
+  </style>
+
+  <style>
+    /* Dải "Giáo viên tiêu biểu" — chuyển từ gói iPASS/section-giao-vien; JS ở uploads/teachers-strip.js */
+    .teachers, .teachers *, .teachers *::before, .teachers *::after { box-sizing: border-box; }
+    .teachers {
+      --gv-card: #FFFFFF; --gv-line: #D8E9F6; --gv-navy: #1B3A6B; --gv-orange: #E8501B; --gv-muted: #5B6478;
+      --gv-gap: clamp(14px, 1.6vw, 22px);
+      margin-top: clamp(40px, 4.4vw, 60px);
+    }
+    .teachers .tcard__name, .teachers__more a { font-family: Montserrat, Arial, sans-serif; }
+    .teachers__label { font-family: Montserrat, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .teachers__label{
+      margin: 0 0 clamp(16px, 1.8vw, 24px);
+      color: var(--gv-muted);
+      font-size: clamp(14px, 1.16vw, 16px);
+      font-weight: 600;
+      text-align: center;
+    }
+    
+    .teachers__viewport{
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    
+    }
+    .teachers__viewport::-webkit-scrollbar{ display: none; }
+    
+    @supports (mask-image: linear-gradient(90deg, #000, #000)){
+      .teachers__viewport{
+        mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+      }
+    }
+    
+    .teachers__track{
+      display: flex;
+      gap: var(--gv-gap);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    
+    .teachers__item{
+      flex: 0 0 calc((100% - 3 * var(--gv-gap)) / 4);
+    }
+    
+    .tcard{
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid var(--gv-line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--gv-card);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .tcard:hover{
+      border-color: var(--gv-orange);
+      transform: translateY(-3px);
+    }
+    
+    .tcard__media{
+      position: relative;
+      display: block;
+      aspect-ratio: 1;
+      background: var(--gv-orange);
+    }
+    
+    .tcard__photo{
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .tcard__go{
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .92);
+      color: var(--gv-orange);
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .tcard__go svg{
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+    .tcard:hover .tcard__go{
+      background: var(--gv-orange);
+      color: #fff;
+    }
+    
+    .tcard__body{
+      display: block;
+      padding: clamp(14px, 1.5vw, 20px) clamp(14px, 1.4vw, 18px) clamp(16px, 1.8vw, 22px);
+      text-align: left;
+    }
+    
+    .tcard__name{
+      display: block;
+      color: var(--gv-navy);
+      font-size: clamp(14px, 1.18vw, 17px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+    
+    .tcard__degree{
+      display: block;
+      margin-top: 8px;
+      color: var(--gv-orange);
+      font-size: clamp(12.5px, 1.02vw, 14.5px);
+      font-weight: 700;
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+    
+    .tcard__school{
+      display: block;
+      margin-top: 5px;
+      color: var(--gv-muted);
+      font-size: clamp(12px, .95vw, 13.5px);
+      font-weight: 500;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    
+    .teachers__more{
+      display: flex;
+      justify-content: center;
+      margin-top: clamp(22px, 2.4vw, 34px);
+    }
+    
+    .teachers__more a{
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      background: var(--gv-orange);
+      color: #fff;
+      font-size: clamp(14px, 1.15vw, 17px);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(255, 72, 0, .26);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .teachers__more a:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 72, 0, .34);
+    }
+    .teachers__more svg{
+      width: 1.1em;
+      height: 1.1em;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+    
+    @media (max-width: 1023px){
+      .teachers__item{ flex-basis: calc((100% - 2 * var(--gv-gap)) / 3); }
+    }
+    
+    @media (max-width: 767px){
+    
+      .teachers__item{ flex-basis: calc((100% - var(--gv-gap)) / 1.75); }
+    }
+    
+    @media (max-width: 420px){
+      .teachers__item{ flex-basis: 78%; }
+    }
+    
+    @media (prefers-reduced-motion: reduce){
+      .tcard,
+      .tcard__go,
+      .teachers__more a{ transition: none; }
+    
+      .tcard:hover,
+      .teachers__more a:hover{ transform: none; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) { .teachers__item[data-clone] { display: none; } }
+  </style>
+
+  <section id="giao-vien" class="teacher-section">
+    <img class="section-mascot teacher-mascot" src="uploads/mascot-pose-6.png" loading="lazy" alt="" aria-hidden="true">
+    <div class="teacher-inner">
+      <div class="teacher-eyebrow">ĐỘI NGŨ GIÁO VIÊN</div>
+      <h2 class="teacher-title">ĐỘI NGŨ GIÁO VIÊN GIÀU KINH NGHIỆM</h2>
+      <p class="teacher-subtitle">100% giáo viên có bằng cấp, chứng chỉ sư phạm và kinh nghiệm đồng hành cùng học sinh tiểu học.</p>
+      <div class="teacher-cards">
+        <article class="teacher-card teacher-card--blue">
+          <div class="teacher-card-number">+300</div>
+          <h3>Giáo viên nước ngoài trình độ thạc sĩ</h3>
+          <span class="teacher-card-label">giáo viên</span>
+        </article>
+        <article class="teacher-card teacher-card--orange">
+          <div class="teacher-card-number">+500</div>
+          <h3>Giáo viên Việt Nam trình độ thạc sĩ</h3>
+          <span class="teacher-card-label">giáo viên</span>
+        </article>
+        <article class="teacher-card teacher-card--green">
+          <div class="teacher-card-number">+2000</div>
+          <h3>Giáo viên nước ngoài và giáo viên Việt Nam trình độ cử nhân</h3>
+          <span class="teacher-card-label">giáo viên</span>
+        </article>
+      </div>
+      <div class="teachers" id="giao-vien-tieu-bieu">
+        <p class="teachers__label">Giáo viên tiêu biểu</p>
+        <div class="teachers__viewport">
+          <ul class="teachers__track">
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/nguyen-thi-tuyet-nhung.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Nguyễn Thị Tuyết Nhung">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Nguyễn Thị Tuyết Nhung</span>
+            <span class="tcard__degree">Thạc sĩ Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/vu-huong-thao.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Vũ Hương Thảo">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Vũ Hương Thảo</span>
+            <span class="tcard__degree">Thạc sĩ Ngôn ngữ Anh</span>
+            <span class="tcard__school">Trường Đại học Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/do-thi-tham.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Đỗ Thị Thắm">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Đỗ Thị Thắm</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/kieu-kim-anh.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Kiều Kim Anh">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Kiều Kim Anh</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/tran-khuong-duy.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Trần Khương Duy">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Trần Khương Duy</span>
+            <span class="tcard__degree">Cử nhân Sư phạm tiếng Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/le-thi-anh-tuyet.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Lê Thị Ánh Tuyết">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Lê Thị Ánh Tuyết</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Sư phạm Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/dinh-thi-nga.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Đinh Thị Nga">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Đinh Thị Nga</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/nguyen-phuong-dung.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Nguyễn Phương Dung">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Nguyễn Phương Dung</span>
+            <span class="tcard__degree">Cử nhân Ngôn ngữ Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/duchesne-t-laurente.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Duchesne T. Laurente">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Duchesne T. Laurente</span>
+            <span class="tcard__degree">Cử nhân Elementary Education</span>
+            <span class="tcard__school">Negros Oriental State University</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item">
+            <a class="tcard" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/katreena-sumicad.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Katreena Sumicad">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Katreena Sumicad</span>
+            <span class="tcard__degree">Cử nhân Business Administration, major in Finance and Marketing</span>
+            <span class="tcard__school">Xavier University – Ateneo de Cagayan</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/nguyen-thi-tuyet-nhung.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Nguyễn Thị Tuyết Nhung">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Nguyễn Thị Tuyết Nhung</span>
+            <span class="tcard__degree">Thạc sĩ Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/vu-huong-thao.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Vũ Hương Thảo">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Vũ Hương Thảo</span>
+            <span class="tcard__degree">Thạc sĩ Ngôn ngữ Anh</span>
+            <span class="tcard__school">Trường Đại học Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/do-thi-tham.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Đỗ Thị Thắm">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Đỗ Thị Thắm</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/kieu-kim-anh.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Kiều Kim Anh">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Kiều Kim Anh</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/tran-khuong-duy.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Trần Khương Duy">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Trần Khương Duy</span>
+            <span class="tcard__degree">Cử nhân Sư phạm tiếng Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/le-thi-anh-tuyet.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Lê Thị Ánh Tuyết">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Lê Thị Ánh Tuyết</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Sư phạm Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/dinh-thi-nga.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Đinh Thị Nga">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Đinh Thị Nga</span>
+            <span class="tcard__degree">Cử nhân Sư phạm Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/nguyen-phuong-dung.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Nguyễn Phương Dung">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Nguyễn Phương Dung</span>
+            <span class="tcard__degree">Cử nhân Ngôn ngữ Anh</span>
+            <span class="tcard__school">Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/duchesne-t-laurente.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Duchesne T. Laurente">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Duchesne T. Laurente</span>
+            <span class="tcard__degree">Cử nhân Elementary Education</span>
+            <span class="tcard__school">Negros Oriental State University</span>
+            </span>
+            </a>
+            </li>
+            <li class="teachers__item" data-clone aria-hidden="true">
+            <a class="tcard" tabindex="-1" href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+            <span class="tcard__media">
+            <img class="tcard__photo" src="uploads/teachers/katreena-sumicad.webp"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Chân dung giáo viên Katreena Sumicad">
+            <span class="tcard__go" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            </span>
+            <span class="tcard__body">
+            <span class="tcard__name">Katreena Sumicad</span>
+            <span class="tcard__degree">Cử nhân Business Administration, major in Finance and Marketing</span>
+            <span class="tcard__school">Xavier University – Ateneo de Cagayan</span>
+            </span>
+            </a>
+            </li>
+          </ul>
+        </div>
+        <div class="teachers__more">
+        <a href="https://profile-giaovien-ismart.netlify.app/" target="_blank" rel="noopener">
+        Khám phá đội ngũ giáo viên
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #trai-nghiem .xp-cta { margin-bottom: 14px; }
+    #trai-nghiem .xp-note { margin: 0; max-width: 34em; font-family: Montserrat, Arial, sans-serif; font-size: 15px; font-weight: 700; font-style: italic; line-height: 1.55; color: #1B3A6B; text-wrap: pretty; }
+    @media (max-width: 760px) { #trai-nghiem .xp-note { text-align: center; font-size: 14px; } }
+  </style>
+  <section id="trai-nghiem" class="xp-section">
+    <img class="section-mascot experience-mascot" src="uploads/mascot-main.png" loading="lazy" alt="" aria-hidden="true">
+    <div class="xp-doodles" aria-hidden="true">
+      <svg style="top:52px;left:34%;width:120px" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 56c14-4 22-14 20-24M42 40c14-6 22-16 20-26" stroke-dasharray="4 6"/><path d="M74 40L116 8 96 60 84 42 74 40zM84 42L116 8"/><path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg>
+      <svg style="bottom:40px;left:36%;width:120px" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 34C24 10 62 8 96 26" stroke-dasharray="5 7"/><path d="M96 26l-14 2 8 10"/></svg>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-panel">
+        <span class="xp-tape-corner"></span>
+        <p class="xp-eyebrow">Trải nghiệm học tập iLEAD</p>
+        <h2 class="xp-title">Cùng con khám phá tri thức qua từng buổi học</h2>
+        <div class="xp-pills">
+          <span class="xp-pill xp-pill--1">Chơi</span><span class="xp-pill xp-pill--2">Khám phá</span><span class="xp-pill xp-pill--3">Tương tác</span><span class="xp-pill xp-pill--4">Tiến bộ</span>
+          <svg class="xp-badge" viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="2.4"/><circle cx="50" cy="50" r="40" stroke-width="1" stroke-dasharray="2 3"/><path id="xp-a-t" d="M50 50m-32 0a32 32 0 0 1 64 0" stroke="none"/><path id="xp-a-b" d="M50 50m-31 0a31 31 0 0 0 62 0" stroke="none"/><text><textPath href="#xp-a-t" startOffset="50%" text-anchor="middle">iSMART</textPath></text><text><textPath href="#xp-a-b" startOffset="50%" text-anchor="middle">YOU DID IT!</textPath></text><path d="M50 30l6.2 13.4L70 45.3l-10 9.9 2.4 13.9L50 62.5 37.6 69.1 40 55.2l-10-9.9 13.8-1.9L50 30z" fill="#F5A623" stroke="#D98B12" stroke-width="2"/></svg>
+        </div>
+        <p class="xp-lead">Trong mỗi buổi học, con được tham gia một chuỗi hoạt động ngắn và sinh động bằng tiếng Anh: chơi ngôn ngữ, khám phá từ vựng, câu chuyện, tình huống và bối cảnh thực tế, đóng vai, hỏi – đáp và luyện phản xạ cùng giáo viên.</p>
+        <ul class="xp-list">
+          <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7AB648"/><path d="M5.6 10.3l2.9 2.9 5.9-6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Khởi động bằng trò chơi và thử thách tiếng Anh</span></li>
+          <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7AB648"/><path d="M5.6 10.3l2.9 2.9 5.9-6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Khám phá kiến thức mới qua hình ảnh, câu chuyện và tình huống trực quan</span></li>
+          <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7AB648"/><path d="M5.6 10.3l2.9 2.9 5.9-6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Đóng vai, hỏi – đáp và luyện phản xạ cùng giáo viên, bạn học</span></li>
+          <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7AB648"/><path d="M5.6 10.3l2.9 2.9 5.9-6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Được hướng dẫn, sửa phát âm và phản hồi ngay trong từng hoạt động</span></li>
+          <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7AB648"/><path d="M5.6 10.3l2.9 2.9 5.9-6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Củng cố kiến thức sau buổi học và theo dõi tiến bộ theo lộ trình CEFR</span></li>
+        </ul>
+        <a class="xp-cta" href="#dang-ky">Cho con trải nghiệm ngay<i><svg viewBox="0 0 16 16" fill="none" stroke-width="2.4"><path d="M3 8h9M8 4l4 4-4 4"/></svg></i></a>
+        <p class="xp-note">Khi con chủ động nói, tiếng Anh mới thực sự trở thành năng lực của con.</p>
+      </div>
+      <div class="xp-collage"><picture><source srcset="uploads/lesson-collage.webp" type="image/webp"><img src="uploads/lesson-collage.png" width="969" height="957" loading="lazy" alt="Học sinh iSMART trong buổi học trực tuyến"></picture></div>
+    </div>
+  </section>
+
+  <style>
+    .gift-combined { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,.82fr) minmax(560px,1.18fr); gap: 72px; align-items: center; padding: 58px max(32px,calc((100% - 1200px)/2)); background: #21497F; color: #FFFFFF; }
+    .gift-combined::before { content: ""; position: absolute; left: -130px; bottom: -220px; width: 390px; height: 390px; border-radius: 50%; background: rgba(74,172,206,.18); }
+    .gift-copy { position: relative; min-height: 620px; padding: 32px 0 0; }
+    .gift-copy-kicker { color: #FF6A2A; font-family: Montserrat,Arial,sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .gift-copy h2 { max-width: 620px; margin: 18px 0 0; font-family: Montserrat,Arial,sans-serif; font-size: clamp(28px, 2.6vw, 38px); font-weight: 800; line-height: 1.14; letter-spacing: -.035em; }
+    .gift-copy h2 span { color: #FFC32B; }
+    .gift-copy-lead { max-width: 520px; margin: 22px 0 0; color: rgba(255,255,255,.88); font-size: 17px; line-height: 1.65; }
+    .gift-copy-benefits { display: flex; flex-direction: column; gap: 15px; margin-top: 26px; }
+    .gift-copy-benefit { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+    .gift-copy-benefit span { display: grid; place-items: center; width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; background: rgba(122,182,72,.28); color: #8DD142; font-weight: 800; }
+    .gift-hotline { position: relative; z-index: 2; display: inline-flex; flex-direction: column; gap: 3px; margin-top: 28px; color: rgba(255,255,255,.6); font-size: 12px; }
+    .gift-hotline strong { color: #FFC32B; font-family: Montserrat,Arial,sans-serif; font-size: 24px; }
+    .gift-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .gift-link { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 999px; font-family: Montserrat,Arial,sans-serif; font-size: 14px; font-weight: 800; line-height: 1; transition: transform .2s ease, background .2s ease; }
+    .gift-link:hover { transform: translateY(-2px); }
+    .gift-link .material-symbols-rounded { font-size: 20px; }
+    .gift-link img { width: 22px; height: 22px; object-fit: contain; }
+    .gift-link--web { background: rgba(255,255,255,.14); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+    .gift-link--web:hover { background: rgba(255,255,255,.24); color: #FFFFFF; }
+    .gift-link--zalo { background: #FFFFFF; color: #0068FF; }
+    .gift-link--zalo:hover { background: #FFFFFF; color: #0068FF; }
+    .gift-mascot { position: absolute; z-index: 1; right: -105px; bottom: -54px; width: 245px; height: auto; pointer-events: none; filter: drop-shadow(0 20px 28px rgba(0,0,0,.24)); animation: mascotBob 5.4s ease-in-out -2.6s infinite; will-change: transform; }
+    .gift-form { position: relative; z-index: 2; padding: 38px 36px 32px !important; scroll-margin-top: 88px; border-radius: 28px; background: #FFFFFF !important; color: #1B3A6B; box-shadow: 0 24px 54px rgba(6,31,72,.22); }
+    .gift-form > div { max-width: none !important; }
+    .gift-form > div > div:first-child { text-align: left !important; }
+    .gift-form > div > div:first-child > img { display: none !important; }
+    .gift-form > div > div:first-child > div { padding: 0 !important; background: transparent !important; color: #F26522 !important; font-size: 12px !important; }
+    .gift-form > div > div:first-child h2 { margin-top: 12px !important; font-size: 32px !important; }
+    .gift-form > div > div:first-child p { margin-top: 8px !important; font-size: 13px !important; }
+    .gift-form form { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 16px !important; margin-top: 26px !important; }
+    .gift-form form label { gap: 7px !important; }
+    .gift-form form label:nth-of-type(5), .gift-form form label:nth-of-type(6) { grid-column: 1/-1; }
+    .gift-form form label > span { font-size: 12px !important; }
+    .gift-form form input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px !important; border: 1px solid #D5DFEC !important; border-radius: 10px; background: #FFFFFF !important; }
+    .gift-form form label:nth-of-type(6) input { min-height: 70px; }
+    .gift-form form > div:last-child { gap: 10px !important; margin-top: 6px !important; }
+    .gift-form form button { width: 100%; padding: 16px 30px !important; background: #F8752A !important; font-size: 16px !important; box-shadow: none !important; }
+    .gift-form form button + span { font-size: 10px !important; }
+  </style>
+
+  <div class="gift-combined">
+    <section class="gift-copy">
+      <div class="gift-copy-kicker">MÓN QUÀ KHỞI ĐẦU DÀNH CHO CON</div>
+      <h2>Đánh giá năng lực<br>&amp; tư vấn lộ trình học tập<br><span>cá nhân hoá</span></h2>
+      <p class="gift-copy-lead">Giúp ba mẹ hiểu đúng năng lực hiện tại của con trước khi lựa chọn lộ trình.</p>
+      <div class="gift-copy-benefits">
+        <div class="gift-copy-benefit"><span>✓</span>Đánh giá năng lực tiếng Anh</div>
+        <div class="gift-copy-benefit"><span>✓</span>Nhận tư vấn lộ trình theo CEFR</div>
+        <div class="gift-copy-benefit"><span>✓</span>Trải nghiệm một buổi học trực tuyến</div>
+        <div class="gift-copy-benefit"><span>✓</span>Khám phá hệ sinh thái học tập tích hợp AI</div>
+      </div>
+      <a class="gift-hotline" href="tel:0967417895"><span>Hotline tư vấn</span><strong>0967417895</strong></a>
+      <div class="gift-links">
+        <a class="gift-link gift-link--web" href="https://ismart.edu.vn" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-rounded" aria-hidden="true">language</span>ismart.edu.vn
+        </a>
+        <a class="gift-link gift-link--zalo" href="https://zalo.me/0967417895" target="_blank" rel="noopener noreferrer">
+          <img src="uploads/zalo-floating.png" alt="" aria-hidden="true">Zalo 0967417895
+        </a>
+      </div>
+      <img class="gift-mascot" src="uploads/isacc%20retouch.png" loading="lazy" decoding="async" alt="">
+    </section>
+
+  <section id="dang-ky" class="gift-form">
+    <div style="max-width: 960px; margin: 0 auto;">
+      <div style="text-align: center;">
+        <img src="uploads/POSE-4.png" alt="" style="width: clamp(120px, 14vw, 180px); height: auto; margin: 0 auto 10px; display: block; filter: drop-shadow(0 20px 30px rgba(27,58,107,.2)); animation: floaty 6s ease-in-out infinite;">
+        <div style="display: inline-block; background: #E8501B; color: #FFFFFF; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: .16em; padding: 10px 20px; border-radius: 999px;">ĐĂNG KÝ NGAY</div>
+        <h2 style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: clamp(30px, 3.8vw, 52px); color: #1B3A6B; margin: 20px 0 0; letter-spacing: -.03em;">Bắt đầu hành trình của con</h2>
+        <p style="font-size: 15px; color: #999999; margin: 12px 0 0;">iSMART cam kết bảo mật thông tin của ba mẹ.</p>
+      </div>
+
+      <form id="youngExplorersForm" class="young-form" method="post" novalidate>
+        <div class="young-form-honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input name="request" type="hidden" value="Đánh giá năng lực &amp; trải nghiệm miễn phí">
+
+        <label class="young-form-field">
+          <span class="young-form-label">Họ và tên phụ huynh *</span>
+          <input class="young-form-control" id="parentName" name="parentName" type="text" autocomplete="name" required aria-required="true" aria-describedby="parentNameError" placeholder="VD: Nguyễn Văn A">
+          <span class="young-field-error" id="parentNameError">Vui lòng nhập họ và tên phụ huynh.</span>
+        </label>
+        <label class="young-form-field">
+          <span class="young-form-label">Số điện thoại phụ huynh *</span>
+          <input class="young-form-control" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="phoneError" placeholder="VD: 0901 234 567">
+          <span class="young-field-error" id="phoneError">Vui lòng nhập số điện thoại hợp lệ.</span>
+        </label>
+        <label class="young-form-field">
+          <span class="young-form-label">Họ và tên con</span>
+          <input class="young-form-control" id="childName" name="childName" type="text" autocomplete="off" placeholder="VD: Nguyễn Bảo An">
+        </label>
+        <label class="young-form-field">
+          <span class="young-form-label">Lớp</span>
+          <select class="young-form-control" id="grade" name="grade">
+            <option value="">-- Chọn lớp --</option>
+            <option value="1">Lớp 1</option>
+            <option value="2">Lớp 2</option>
+            <option value="3">Lớp 3</option>
+            <option value="4">Lớp 4</option>
+            <option value="5">Lớp 5</option>
+            <option value="khac">Khác</option>
+          </select>
+        </label>
+        <label class="young-form-field">
+          <span class="young-form-label">Trường</span>
+          <input class="young-form-control" id="school" name="school" type="text" autocomplete="organization" placeholder="VD: Tiểu học Nguyễn Du">
+        </label>
+        <label class="young-form-field young-form-field--full">
+          <span class="young-form-label">Người giới thiệu (nếu có)</span>
+          <input class="young-form-control" id="referrerDeclared" name="referrerDeclared" type="text" maxlength="80" autocomplete="off" placeholder="VD: tên hoặc mã của người giới thiệu">
+        </label>
+        <label class="young-form-field young-form-field--full">
+          <span class="young-form-label">Mục tiêu của con</span>
+          <textarea class="young-form-control" id="goal" name="goal" rows="2" placeholder="VD: Tự tin giao tiếp, xây nền tảng cho chứng chỉ quốc tế..."></textarea>
+        </label>
+        <div class="young-form-actions">
+          <button class="young-form-submit" type="submit" disabled>Gửi thông tin ngay →</button>
+          <p class="young-form-message" id="youngFormMessage" role="alert" hidden></p>
+          <span style="font-size: 14px; color: #999999; text-align: center; text-wrap: pretty;">Bằng việc gửi thông tin, ba mẹ đồng ý để iSMART liên hệ tư vấn chương trình.</span>
+        </div>
+      </form>
+
+      <div class="young-form-done" id="youngFormDone" role="status" tabindex="-1" hidden style="margin-top: 42px; text-align: center;">
+        <div style="width: 76px; height: 76px; border-radius: 50%; background: #7AB648; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 34px; margin: 0 auto;">✓</div>
+        <h3 style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: clamp(24px, 2.6vw, 32px); color: #1B3A6B; margin: 24px 0 0;">Đã ghi nhận thông tin!</h3>
+        <p style="font-size: 17px; line-height: 1.75; color: #666666; margin: 14px auto 0; max-width: 34em; text-wrap: pretty;">Cảm ơn ba mẹ. Đội ngũ iSMART sẽ liên hệ để xác nhận và tư vấn lộ trình cho con.</p>
+        <button id="youngFormReset" type="button" style="margin-top: 28px; background: #FFFFFF; border: 2px solid #E8501B; color: #E8501B; font-family: Montserrat, Arial, sans-serif; font-weight: 800; font-size: 16px; padding: 15px 30px; border-radius: 999px; cursor: pointer;">Đăng ký cho học sinh khác</button>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <style>
+    .site-footer { padding: 56px 32px 30px; background: #020B28; color: #FFFFFF; }
+    .site-footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.55fr .75fr 1fr; gap: 72px; align-items: start; }
+    .site-footer-logo { display: flex; width: 178px; min-height: 116px; box-sizing: border-box; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; background: #FFFFFF; }
+    .site-footer-logo img { display: block; width: 166px; height: auto; }
+    .site-footer-description { max-width: 540px; margin: 20px 0 0; color: #8997B3; font-size: 15px; line-height: 1.65; }
+    .site-footer-description strong { color: #FFFFFF; }
+    .site-footer h3 { margin: 2px 0 22px; color: #FFFFFF; font-family: Montserrat,Arial,sans-serif; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .site-footer-links { display: flex; flex-direction: column; gap: 15px; }
+    .site-footer-links a { color: #8D9AB4; font-size: 14px; transition: color .2s ease; }
+    .site-footer-links a:hover { color: #F5A623; }
+    .site-footer-links strong { color: #FFFFFF; }
+    .site-footer-bottom { max-width: 1200px; margin: 24px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); color: #6F7D99; font-size: 13px; text-align: center; }
+  </style>
+
+  <style>
+    .mobile-menu-toggle { display: none; }
+
+    @media (max-width: 900px) {
+      body { overflow-x: hidden; }
+      .site-page { padding-top: 64px; }
+      .site-header, .site-header-inner { height: 64px; }
+      .site-header-inner { position: relative; padding: 6px 16px; gap: 10px; }
+      .site-header-logo { width: 68px; height: 50px; }
+      .site-header-logo img { width: 66px; }
+      .site-header-actions { display: none !important; }
+      .mobile-menu-toggle { width: 42px; height: 42px; margin-left: auto; padding: 10px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 12px; background: #EDF7FD; cursor: pointer; }
+      .mobile-menu-toggle span { display: block; width: 20px; height: 2px; border-radius: 999px; background: #1B3A6B; transition: transform .25s ease, opacity .2s ease; }
+      .site-header.is-open .mobile-menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .site-header.is-open .mobile-menu-toggle span:nth-child(2) { opacity: 0; }
+      .site-header.is-open .mobile-menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .site-nav { position: absolute; z-index: 102; top: 64px; right: 0; left: 0; display: grid !important; gap: 0 !important; margin: 0 !important; padding: 8px 16px 16px; background: rgba(255,255,255,.98); box-shadow: 0 18px 32px rgba(27,58,107,.14); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .22s ease, transform .22s ease, visibility .22s ease; }
+      .site-nav a { padding: 13px 10px; border-bottom: 1px solid #E8EFF6; font-size: 14px !important; }
+      .site-nav a:last-child { border-bottom: 0; }
+      .site-header.is-open .site-nav { opacity: 1; visibility: visible; transform: translateY(0); }
+
+      .ye-pain { padding: 60px 24px 52px; }
+      .ye-pain-inner { grid-template-columns: minmax(0,1fr); gap: 42px; max-width: 620px; }
+      .teacher-title, .teacher-subtitle { white-space: normal; }
+      .teacher-cards { grid-template-columns: 1fr; max-width: 620px; margin-right: auto; margin-left: auto; }
+      .gift-combined { grid-template-columns: minmax(0,1fr); gap: 34px; padding: 54px 24px; }
+      .gift-copy { min-height: 520px; max-width: 640px; }
+      .gift-mascot { right: -24px; bottom: -36px; width: 220px; }
+      .site-footer-inner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 42px 34px; }
+      .site-footer-inner > div:first-child { grid-column: 1/-1; }
+    }
+
+    @media (max-width: 640px) {
+      .section-mascot { animation-duration: 5.8s; }
+      .pain-mascot, .experience-mascot { display: none; }
+      .outcomes-mascot { top: 14px; left: 5px; width: 68px; opacity: .96; }
+      .teacher-mascot { top: 12px; right: 5px; width: 62px; }
+
+      .ye-hero-background { object-fit: cover; }
+
+      .ye-trust { height: auto; padding: 26px 16px 28px; }
+      .ye-trust-inner { height: auto; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px 8px; text-align: center; }
+      .ye-trust h2 { grid-column: 1/-1; font-size: 19px; }
+      .ye-trust-number { font-size: 23px; }
+      .ye-trust-label { font-size: 10px; line-height: 1.35; }
+
+      .ye-pain { padding: 46px 16px 48px; background-position: center top; }
+      .ye-pain-inner { gap: 28px; }
+      .ye-pain-inner > div:first-child { padding: 0 !important; }
+      .ye-pain-inner > div:first-child > div:nth-child(2) { padding: 10px !important; border-radius: 24px !important; }
+      .ye-pain-inner > div:last-child > h2 { font-size: 29px !important; line-height: 1.2; text-align: center; }
+      .ye-pain-inner > div:last-child > div { gap: 12px !important; margin-top: 24px !important; }
+      .ye-pain-inner > div:last-child > div > div { gap: 14px !important; padding: 16px !important; border-radius: 14px !important; }
+      .ye-pain-inner > div:last-child > div > div > span { width: 42px !important; height: 42px !important; font-size: 15px !important; }
+      .ye-pain-inner > div:last-child > div > div p { font-size: 14px !important; line-height: 1.45 !important; }
+      .ye-pain-inner > div:last-child > p { margin-top: 20px !important; padding: 20px !important; border-radius: 22px !important; font-size: 15px !important; line-height: 1.65 !important; }
+
+      #gia-tri { padding: 52px 16px 56px; }
+      #gia-tri .outcomes-heading > div { padding-left: 42px; font-size: 13px !important; line-height: 1.4; letter-spacing: .08em !important; text-align: left; }
+      #gia-tri .outcomes-heading h2 { margin-top: 12px !important; font-size: 31px !important; line-height: 1.12 !important; }
+      #gia-tri .outcomes-heading p { margin-top: 14px !important; font-size: 15px !important; line-height: 1.6 !important; }
+      #gia-tri .outcomes-board { margin-top: 38px; gap: 24px; }
+      #gia-tri .outcome-card { min-height: 0; padding: 25px 20px 22px; border-radius: 14px; }
+      #gia-tri .outcome-card h3 { font-size: 17px; }
+      #gia-tri .outcome-card p { font-size: 14px; line-height: 1.55; }
+      #gia-tri .outcome-photo-01, #gia-tri .outcome-photo-02 { min-height: 250px; border-width: 8px; }
+
+      .ye-section { padding: 48px 14px 58px; }
+      .ye-title { font-size: 31px; line-height: 1.15; }
+      .ye-sub { font-size: 15px; line-height: 1.65; }
+      .ye-book { padding: 36px 12px 46px; border-radius: 18px; }
+      .ye-cards { gap: 28px; }
+      .ye-card { padding: 28px 20px 22px; }
+      .ye-ribbon { font-size: 14px; line-height: 1.5; text-align: center; }
+
+      #aces-cycle { padding: 44px 16px 42px; }
+      #aces-cycle .aces-intro > h2 { margin-top: 10px !important; font-size: 29px !important; line-height: 1.15 !important; }
+      #aces-cycle .aces-intro > h2 br { display: none; }
+      #aces-cycle .aces-intro > p { margin-top: 14px !important; font-size: 15px !important; line-height: 1.65 !important; }
+      #aces-cycle .aces-stage { gap: 22px; margin-top: 34px; }
+      #aces-cycle .aces-visual { width: 100%; transform: none; }
+      #aces-cycle .aces-point { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.74); box-shadow: 0 10px 24px rgba(37,74,115,.08); }
+      #aces-cycle .aces-point-head { gap: 12px; }
+      #aces-cycle .aces-letter { width: 48px; height: 48px; font-size: 22px; }
+      #aces-cycle .aces-point p { font-size: 14px; line-height: 1.6; }
+      #aces-cycle .aces-features { margin-top: 30px; padding: 10px 20px; }
+      #aces-cycle .aces-feature { padding: 18px 2px; }
+
+      .teacher-section { padding: 48px 16px 54px; }
+      .teacher-eyebrow { font-size: 11px; }
+      .teacher-title { max-width: 310px; margin: 14px auto 0; font-size: 31px; line-height: 1.14; }
+      .teacher-subtitle { margin-top: 16px; font-size: 15px; line-height: 1.6; }
+      .teacher-cards { gap: 16px; margin-top: 32px; }
+      .teacher-card { min-height: 220px; padding: 34px 24px 28px; }
+      .teacher-card-number { font-size: 39px; }
+      .teacher-card h3 { margin-top: 18px; font-size: 17px; }
+
+      .xp-section { padding: 44px 14px 52px; }
+      .xp-wrap { gap: 26px; }
+      .xp-panel { padding: 38px 20px 30px; border-radius: 18px; }
+      .xp-title { font-size: 30px; line-height: 1.18; }
+      .xp-pills { gap: 7px; }
+      .xp-pill { padding: 8px 11px; font-size: 10px; }
+      .xp-badge { width: 58px; height: 58px; }
+      .xp-lead, .xp-list li { font-size: 14px; }
+      .xp-cta { padding: 13px 12px 13px 22px; font-size: 14px; }
+      .xp-collage img:hover { transform: none; }
+
+      .gift-combined { gap: 28px; padding: 46px 16px 48px; }
+      .gift-copy { min-height: 525px; padding-top: 0; }
+      .gift-copy-kicker { font-size: 11px; line-height: 1.5; }
+      .gift-copy h2 { margin-top: 14px; font-size: clamp(23px, 7vw, 30px); }
+      .gift-copy-lead { margin-top: 18px; font-size: 15px; line-height: 1.6; }
+      .gift-copy-benefits { gap: 12px; margin-top: 22px; }
+      .gift-copy-benefit { align-items: flex-start; font-size: 14px; line-height: 1.45; }
+      .gift-copy-benefit span { width: 24px; height: 24px; }
+      .gift-hotline { margin-top: 22px; }
+      .gift-mascot { right: -18px; bottom: -22px; width: 176px; }
+      .gift-form { padding: 28px 18px 24px !important; border-radius: 22px; }
+      .gift-form > div > div:first-child h2 { font-size: 28px !important; line-height: 1.2; }
+      .gift-form form { grid-template-columns: 1fr !important; gap: 14px !important; margin-top: 22px !important; }
+      .gift-form form label { grid-column: 1/-1 !important; }
+      .gift-form form input { min-height: 46px; font-size: 14px; }
+      .gift-form form button { padding: 15px 20px !important; font-size: 14px !important; }
+
+      .site-footer { padding: 42px 20px 24px; }
+      .site-footer-inner { grid-template-columns: 1fr; gap: 34px; }
+      .site-footer-inner > div:first-child { grid-column: auto; }
+      .site-footer-logo { width: 150px; min-height: 98px; }
+      .site-footer-logo img { width: 140px; }
+      .site-footer-description { font-size: 14px; }
+      .site-footer h3 { margin-bottom: 16px; }
+      .site-footer-bottom { margin-top: 30px; font-size: 12px; line-height: 1.6; }
+    }
+  </style>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <div class="site-footer-logo">
+          <img src="uploads/ismart-2026-logo.png" alt="iSMART Transforming Education — A member of EQuest Education">
+        </div>
+        <p class="site-footer-description"><strong>iSMART YOUNG EXPLORERS</strong> — Chương trình tiếng Anh trực tuyến theo chuẩn đầu ra quốc tế dành cho học sinh tiểu học.</p>
+      </div>
+      <div>
+        <h3>Khám phá</h3>
+        <div class="site-footer-links">
+          <a href="#gia-tri">Giá trị cho con</a>
+          <a href="#lo-trinh">Lộ trình học</a>
+          <a href="#trai-nghiem">Trải nghiệm học</a>
+          <a href="#giao-vien">Đội ngũ giáo viên</a>
+        </div>
+      </div>
+      <div>
+        <h3>Liên hệ</h3>
+        <div class="site-footer-links">
+          <a href="tel:0967417895">Hotline: <strong>0967417895</strong></a>
+          <a href="https://ismart.edu.vn">ismart.edu.vn</a>
+          <a href="https://facebook.com">Facebook: iSMART Education</a>
+          <a href="https://tiktok.com">TikTok: @ismarteducationofficial</a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer-bottom">© 2026 iSMART Education. All rights reserved. — Transforming Education</div>
+  </footer>
+
+  <a class="zalo-floating" href="https://zalo.me/0967417895" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ Zalo 0967 417 895" title="Zalo 0967.417.895">
+    <img src="uploads/zalo-floating.png" alt="">
+  </a>
+
+  <div class="mobile-cta-bar">
+    <a class="mobile-cta-call" href="tel:0967417895" aria-label="Gọi tư vấn 0967417895">
+      <span class="material-symbols-rounded" aria-hidden="true">call</span>
+    </a>
+    <a class="mobile-cta-main" href="#dang-ky">Đánh giá năng lực</a>
+  </div>
+
+</div>
+
+<script>
+  (() => {
+    let ticking = false;
+
+    const updateOutcomesMotion = () => {
+      ticking = false;
+      const outcomesSection = document.getElementById('gia-tri');
+      if (!outcomesSection) return;
+      const bounds = outcomesSection.getBoundingClientRect();
+      const isInView = bounds.top < window.innerHeight * .82 && bounds.bottom > window.innerHeight * .18;
+      outcomesSection.classList.toggle('outcomes-in-view', isInView);
+    };
+
+    const scheduleOutcomesMotion = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateOutcomesMotion);
+    };
+
+    window.addEventListener('scroll', scheduleOutcomesMotion, { passive: true });
+    window.addEventListener('resize', scheduleOutcomesMotion);
+    document.addEventListener('DOMContentLoaded', scheduleOutcomesMotion, { once: true });
+    setTimeout(scheduleOutcomesMotion, 300);
+    setTimeout(scheduleOutcomesMotion, 900);
+
+    const closeMobileMenu = () => {
+      const siteHeader = document.querySelector('.site-header');
+      const menuToggle = document.querySelector('.mobile-menu-toggle');
+      if (!siteHeader || !menuToggle) return;
+      siteHeader.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Mở menu điều hướng');
+    };
+    document.addEventListener('click', event => {
+      const menuToggle = event.target.closest('.mobile-menu-toggle');
+      const siteHeader = document.querySelector('.site-header');
+      if (menuToggle && siteHeader) {
+        const willOpen = !siteHeader.classList.contains('is-open');
+        siteHeader.classList.toggle('is-open', willOpen);
+        menuToggle.setAttribute('aria-expanded', String(willOpen));
+        menuToggle.setAttribute('aria-label', willOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+      } else if (event.target.closest('.site-nav a')) {
+        closeMobileMenu();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeMobileMenu();
+    });
+  })();
+
+  const youngFormScript = document.createElement('script');
+  youngFormScript.src = 'uploads/young-form.js?v=5';
+  document.head.appendChild(youngFormScript);
+</script>
+
+</x-dc>
+</body>
+</html>

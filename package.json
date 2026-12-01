@@ -1,0 +1,13 @@
+{
+  "name": "microsite-ismart",
+  "private": true,
+  "description": "Microsite iSMART HN: hub + iLEAD + iPASS + iGLOBAL, Netlify Forms + Apps Script đồng bộ Google Sheets",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "seo": "node tools/build-seo.mjs",
+    "dev": "node tools/dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

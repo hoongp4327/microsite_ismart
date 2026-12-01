@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Khai báo form (nội bộ)</title>
+</head>
+<body>
+<!--
+  File này chỉ để Netlify nhận diện form "lead" khi deploy.
+  Các trang thật gửi dữ liệu bằng shared/lead-form.js với ĐÚNG các tên trường dưới đây.
+  Netlify bỏ những trường không được khai báo ở đây, nên thêm trường mới thì phải thêm vào file này.
+  Yêu cầu: site phải bật "form detection" (processing_settings.ignore_html_forms = false).
+-->
+<form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field">
+  <input name="lead_id">
+  <input name="program">
+  <input name="form_id">
+  <input name="page_path">
+  <input name="consent">
+  <input name="consent_version">
+  <input name="client_ts">
+  <input name="parent_name">
+  <input name="phone">
+  <input name="child_name">
+  <input name="child_grade">
+  <input name="school">
+  <textarea name="goal"></textarea>
+  <input name="request_type">
+  <input name="referrer_declared">
+  <input name="ref_touches">
+  <input name="ref_legacy">
+  <input name="ref_url">
+</form>
+</body>
+</html>

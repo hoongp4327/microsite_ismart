@@ -1,0 +1,45 @@
+# Microsite iSMART HN — site tĩnh, không có bước build.
+# Thư mục xuất bản: site/
+# LƯU Ý khi tạo site Netlify mới: bật "Form detection" (processing_settings.ignore_html_forms = false),
+# nếu không mọi lần gửi form sẽ nhận 404 (SPEC-final.md L28, test F26).
+[build]
+  publish = "site"
+  command = ""
+
+# Ảnh, video, font: cache 7 ngày (tên file không có hash nên không đặt immutable)
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/*.webm"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# JS dùng chung: cache ngắn để sửa lỗi có hiệu lực nhanh
+[[headers]]
+  for = "/shared/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/forms/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Redirect từ các subdomain cũ CHƯA bật. Chỉ bật ở bước R2 (chuyển đổi),
+# theo docs/CUTOVER.md — sau khi đã duyệt tên miền (D1) và gắn domain alias.

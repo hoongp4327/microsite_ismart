@@ -1,0 +1,5 @@
+{
+  "siteUrl": "https://online.ismart.edu.vn",
+  "note": "Tên miền microsite CHƯA được duyệt (quyết định D1 trong SPEC-final.md). Đổi siteUrl rồi chạy: node tools/build-seo.mjs",
+  "appliedSiteUrl": "https://online.ismart.edu.vn"
+}
