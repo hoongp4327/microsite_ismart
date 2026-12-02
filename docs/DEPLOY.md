@@ -42,6 +42,10 @@ Các bước dưới đây dùng khi tạo site mới (production, hoặc stagin
 6. Menu iSMART Leads → **Kiểm tra cấu hình**. Mọi dòng phải đúng.
 7. Menu → **Cài trigger tự động** (đồng bộ 5 phút/lần, tác vụ đêm 02:00, ghi người sửa override).
 8. Tab `codes`: thêm đại sứ. Staging chỉ dùng mã bắt đầu bằng `t-`. Production **không** được có mã `t-`.
+9. **Trang xem số liệu** (đại sứ + quản lý, xem `docs/DASHBOARD.md`):
+   - Deploy → New deployment → Web app; Execute as **Me**, Who has access **Anyone**. Hoặc `clasp deploy` từ `apps-script/`.
+   - Copy địa chỉ `…/exec` vào tab `config`, dòng `dashboard_url` (chưa có dòng thì chạy lại menu "Khởi tạo / sửa cấu trúc sổ").
+   - **Mỗi lần sửa code** phải cập nhật bản deploy cũ, giữ nguyên địa chỉ: `clasp deploy -i <deploymentId> -d "mô tả"` (hoặc Manage deployments → Edit → New version). Tạo deployment mới sẽ đổi địa chỉ, làm hỏng mọi link đã gửi.
 
 ## 3. Nhập dữ liệu cũ (chỉ đọc 3 sheet cũ)
 

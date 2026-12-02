@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --orange:#E8501B; --blue:#1B3A6B; --sky:#4AACCE; --green:#7AB648; --yellow:#F5A623;
+          --ink:#1A1A1A; --muted:#666; --line:#E6E6E6; --bg:#F5F5F5; --card:#FFF; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Open Sans",Calibri,Helvetica,sans-serif; }
+  header { background:var(--blue); color:#fff; padding:18px 16px 16px; border-bottom:4px solid var(--orange); }
+  header .brand { font:700 13px Montserrat,Arial,sans-serif; letter-spacing:.08em; opacity:.85; text-transform:uppercase; }
+  header h1 { font:700 22px/1.25 Montserrat,Arial,sans-serif; margin:4px 0 2px; }
+  header .sub { font-size:13px; opacity:.85; }
+  .env { background:var(--yellow); color:#1A1A1A; font-weight:600; font-size:13px; padding:6px 16px; }
+  main { max-width:980px; margin:0 auto; padding:16px; }
+  .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:16px; }
+  @media (min-width:720px) { .kpis { grid-template-columns:repeat(4,1fr); } }
+  .kpi { background:var(--card); border-radius:8px; padding:14px; border-top:3px solid var(--orange); }
+  .kpi:nth-child(2) { border-top-color:var(--blue); } .kpi:nth-child(3) { border-top-color:var(--sky); } .kpi:nth-child(4) { border-top-color:var(--green); }
+  .kpi .v { font:700 28px/1.1 Montserrat,Arial,sans-serif; }
+  .kpi .l { color:var(--muted); font-size:13px; margin-top:4px; }
+  .kpi .d { font-size:12px; margin-top:2px; }
+  .up { color:#3c7d1c; } .down { color:#b3261e; }
+  .grid { display:grid; gap:16px; } @media (min-width:860px) { .grid.two { grid-template-columns:1fr 1fr; } }
+  section.card { background:var(--card); border-radius:8px; padding:16px; margin-bottom:16px; }
+  h2 { font:600 16px Montserrat,Arial,sans-serif; color:var(--blue); margin:0 0 12px; }
+  .bar { display:grid; grid-template-columns:110px 1fr 44px; align-items:center; gap:8px; margin:6px 0; font-size:13px; }
+  .bar .track { background:#EEF1F5; border-radius:4px; height:14px; overflow:hidden; display:flex; }
+  .bar .fill { height:100%; } .bar .n { text-align:right; font-weight:600; }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+  .cols { display:flex; align-items:flex-end; gap:4px; height:120px; border-bottom:1px solid var(--line); }
+  .cols div { flex:1; background:var(--orange); border-radius:3px 3px 0 0; min-height:2px; position:relative; }
+  .cols div span { position:absolute; top:-18px; left:0; right:0; text-align:center; font-size:11px; color:var(--muted); }
+  .colx { display:flex; gap:4px; font-size:10px; color:var(--muted); margin-top:4px; } .colx div { flex:1; text-align:center; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  td.num, th.num { text-align:right; }
+  .tbl { overflow-x:auto; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#EEF1F5; white-space:nowrap; }
+  .pill.enrolled { background:#E3F2D6; color:#2f6414; } .pill.contacted, .pill.qualified { background:#E1F1F8; color:#13506a; }
+  .pill.lost, .pill.invalid { background:#F3E3E1; color:#8a2b1f; }
+  .split { display:flex; height:18px; border-radius:4px; overflow:hidden; margin:6px 0 10px; }
+  .note { color:var(--muted); font-size:12px; }
+  .warn { color:#8a5a00; }
+  .error { max-width:520px; margin:60px auto; background:#fff; border-radius:8px; padding:24px; text-align:center; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:8px 16px 28px; }
+</style>
+</head>
+<body>
+<? if (env !== 'production') { ?><div class="env">BẢN THỬ (STAGING) – số liệu thử nghiệm, không phải dữ liệu thật</div><? } ?>
+<div id="app"></div>
+<script>
+var ERROR = <?!= errorJson ?>;
+var DATA = <?!= payload ?>;
+var PROG = { ilead:'iLEAD', ipass:'iPASS', iglobal:'iGLOBAL', chinese:'Tiếng Trung', hub:'Trang chung' };
+var STATUS = { new:'Mới', contacted:'Đã liên hệ', qualified:'Có nhu cầu', enrolled:'Đã đăng ký học', lost:'Không thành công', invalid:'Không hợp lệ' };
+var PCOLOR = ['#E8501B', '#1B3A6B', '#4AACCE', '#7AB648', '#F5A623'];
+var SCOLOR = { new:'#9AA5B1', contacted:'#4AACCE', qualified:'#1B3A6B', enrolled:'#7AB648', lost:'#E8501B', invalid:'#C9C9C9' };
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function fmtMonth(m) { return m.slice(5) + '/' + m.slice(0, 4); }
+function fmtTime(ms) {
+  if (!ms) return '—';
+  var d = new Date(ms + 7 * 3600e3);
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ' ' + p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear();
+}
+function delta(cur, prev) {
+  if (!prev && !cur) return '<div class="d note">Tháng trước: 0</div>';
+  var diff = cur - prev;
+  var cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'note';
+  return '<div class="d ' + cls + '">' + (diff > 0 ? '▲ ' : diff < 0 ? '▼ ' : '') + Math.abs(diff) + ' so với tháng trước (' + prev + ')</div>';
+}
+function kpi(v, label, extra) { return '<div class="kpi"><div class="v">' + v + '</div><div class="l">' + label + '</div>' + (extra || '') + '</div>'; }
+function bars(rows, colorOf, labelOf) {
+  var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1]));
+  return rows.map(function (r, i) {
+    return '<div class="bar"><div>' + esc(labelOf(r[0])) + '</div><div class="track"><div class="fill" style="width:' +
+      (r[1] * 100 / max) + '%;background:' + colorOf(r[0], i) + '"></div></div><div class="n">' + r[1] + '</div></div>';
+  }).join('');
+}
+function columns(rows, labelOf) {
+  var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1]));
+  return '<div class="cols">' + rows.map(function (r) {
+    return '<div style="height:' + (r[1] * 100 / max) + '%"><span>' + (r[1] || '') + '</span></div>';
+  }).join('') + '</div><div class="colx">' + rows.map(function (r) { return '<div>' + esc(labelOf(r[0])) + '</div>'; }).join('') + '</div>';
+}
+function header(title, sub) {
+  return '<header><div class="brand">iSMART Education · Hà Nội</div><h1>' + esc(title) + '</h1><div class="sub">' + sub + '</div></header>';
+}
+function footer(extra) {
+  return '<footer>Cập nhật lúc ' + fmtTime(DATA.updated_at) + ' · số liệu làm mới sau tối đa 5 phút' +
+    (DATA.policy_version ? ' · quy tắc ' + esc(DATA.policy_version) : '') + '<br>' + extra + '</footer>';
+}
+
+function renderAmbassador(d) {
+  var h = header(d.title, 'Mã giới thiệu: ' + esc(d.codes.join(', ')));
+  h += '<main><div class="kpis">' +
+    kpi(d.total, 'Tổng lead được ghi nhận') +
+    kpi(d.this_month, 'Lead tháng này', delta(d.this_month, d.prev_month)) +
+    kpi(d.enrolled, 'Đã đăng ký học') +
+    kpi(d.total ? Math.round(d.enrolled * 100 / d.total) + '%' : '—', 'Tỷ lệ đăng ký học') + '</div>';
+  h += '<div class="grid two"><section class="card"><h2>Theo chương trình</h2>' +
+    bars(d.by_program, function (p, i) { return PCOLOR[i % 5]; }, function (p) { return PROG[p] || p; }) + '</section>' +
+    '<section class="card"><h2>6 tháng gần nhất</h2>' + columns(d.by_month, fmtMonth) + '</section></div>';
+  h += '<section class="card"><h2>Tình trạng tư vấn</h2>' +
+    bars(d.by_status, function (s) { return SCOLOR[s]; }, function (s) { return STATUS[s]; }) + '</section>';
+  h += '<section class="card"><h2>Danh sách lead (' + d.total + ')</h2>';
+  if (!d.leads.length) {
+    h += '<p class="note">Chưa có lead nào được ghi nhận cho mã của bạn.</p>';
+  } else {
+    h += '<div class="tbl"><table><thead><tr><th>Ngày</th><th>Phụ huynh</th><th>Điện thoại</th><th>Chương trình</th><th>Lớp</th><th>Tình trạng</th></tr></thead><tbody>' +
+      d.leads.map(function (l) {
+        return '<tr><td>' + esc(l.date) + '</td><td>' + esc(l.parent_name) + '</td><td>' + esc(l.phone) + '</td><td>' +
+          esc(PROG[l.program] || l.program) + '</td><td>' + esc(l.grade) + '</td><td><span class="pill ' + esc(l.status) + '">' +
+          esc(STATUS[l.status]) + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>';
+    if (d.truncated) h += '<p class="note">Chỉ hiện 300 lead gần nhất.</p>';
+  }
+  h += '</section></main>';
+  h += footer('Link này là riêng của bạn, vui lòng không chia sẻ. Thắc mắc về số liệu, liên hệ người phụ trách đại sứ của iSMART.');
+  return h;
+}
+
+function renderManager(d) {
+  var h = header(d.title, 'iLEAD · iPASS · iGLOBAL — chỉ số tổng, không chứa thông tin cá nhân');
+  h += '<main><div class="kpis">' +
+    kpi(d.total, 'Tổng lead') +
+    kpi(d.this_month, 'Lead tháng này', delta(d.this_month, d.prev_month)) +
+    kpi(d.ambassador_share + '%', 'Lead đến từ đại sứ') +
+    kpi(d.enrolled, 'Đã đăng ký học', '<div class="d note">' + (d.total ? Math.round(d.enrolled * 100 / d.total) : 0) + '% tổng lead</div>') + '</div>';
+
+  var legend = '<div class="legend">' + d.programs.map(function (p, i) { return '<span><i style="background:' + PCOLOR[i % 5] + '"></i>' + esc(PROG[p] || p) + '</span>'; }).join('') + '</div>';
+  var maxM = Math.max.apply(null, d.by_month_program.map(function (r) { return r[1].reduce(function (a, b) { return a + b; }, 0); }).concat([1]));
+  h += '<section class="card"><h2>Lead theo tháng và chương trình</h2>' + legend +
+    d.by_month_program.map(function (r) {
+      var tot = r[1].reduce(function (a, b) { return a + b; }, 0);
+      return '<div class="bar"><div>' + fmtMonth(r[0]) + '</div><div class="track">' + r[1].map(function (n, i) {
+        return n ? '<div class="fill" title="' + esc(PROG[d.programs[i]] || d.programs[i]) + ': ' + n + '" style="width:' + (n * 100 / maxM) + '%;background:' + PCOLOR[i % 5] + '"></div>' : '';
+      }).join('') + '</div><div class="n">' + tot + '</div></div>';
+    }).join('') + '</section>';
+
+  var s = d.source, st = Math.max(s.ambassador + s.review + s.none, 1);
+  h += '<div class="grid two"><section class="card"><h2>Nguồn lead</h2>' +
+    '<div class="split"><div style="width:' + (s.ambassador * 100 / st) + '%;background:#E8501B"></div><div style="width:' + (s.review * 100 / st) +
+    '%;background:#F5A623"></div><div style="width:' + (s.none * 100 / st) + '%;background:#9AA5B1"></div></div>' +
+    '<div class="legend"><span><i style="background:#E8501B"></i>Từ đại sứ: ' + s.ambassador + '</span><span><i style="background:#F5A623"></i>Có mã, cần xem lại: ' + s.review +
+    '</span><span><i style="background:#9AA5B1"></i>Tự tìm đến: ' + s.none + '</span></div></section>' +
+    '<section class="card"><h2>Phễu tư vấn</h2>' + bars(d.by_status, function (x) { return SCOLOR[x]; }, function (x) { return STATUS[x]; }) + '</section></div>';
+
+  h += '<section class="card"><h2>12 tuần gần nhất</h2>' + columns(d.by_week, function (w) { return w.slice(8) + '/' + w.slice(5, 7); }) + '</section>';
+
+  h += '<section class="card"><h2>Bảng xếp hạng đại sứ</h2>';
+  if (!d.leaderboard.length) h += '<p class="note">Chưa có lead nào được ghi nhận cho đại sứ.</p>';
+  else h += '<div class="tbl"><table><thead><tr><th>#</th><th>Đại sứ</th><th class="num">Tổng</th><th class="num">Tháng này</th><th class="num">Đăng ký học</th><th class="num">Tỷ lệ</th><th>Theo chương trình</th></tr></thead><tbody>' +
+    d.leaderboard.map(function (a, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + esc(a.name) + '</td><td class="num">' + a.total + '</td><td class="num">' + a.this_month +
+        '</td><td class="num">' + a.enrolled + '</td><td class="num">' + Math.round(a.enrolled * 100 / a.total) + '%</td><td>' +
+        Object.keys(a.by_program).map(function (p) { return esc(PROG[p] || p) + ' ' + a.by_program[p]; }).join(' · ') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  h += '</section>';
+
+  var hh = d.health;
+  var stale = !hh.last_sync_at || Date.now() - hh.last_sync_at > 30 * 60e3;
+  h += '<section class="card"><h2>Sức khoẻ hệ thống</h2><table><tbody>' +
+    '<tr><td>Đồng bộ gần nhất</td><td class="num ' + (stale || hh.last_sync_error ? 'warn' : '') + '">' + fmtTime(hh.last_sync_at) + (hh.last_sync_error ? ' — ' + esc(hh.last_sync_error) : '') + (stale ? ' — quá 30 phút' : '') + '</td></tr>' +
+    '<tr><td>Tính lại đại sứ gần nhất</td><td class="num">' + fmtTime(hh.last_recompute_at) + '</td></tr>' +
+    '<tr><td>Lead nghi trùng</td><td class="num">' + hh.possible_duplicate + '</td></tr>' +
+    '<tr><td>Lead cần kiểm tra tay</td><td class="num">' + hh.needs_review + '</td></tr>' +
+    '<tr><td>Bị lọc là spam</td><td class="num">' + hh.spam + '</td></tr></tbody></table></section></main>';
+  h += footer('Xem chi tiết từng lead: mở Google Sheets bằng tài khoản công ty. Link này là riêng, vui lòng không chia sẻ.');
+  return h;
+}
+
+var app = document.getElementById('app');
+if (ERROR || !DATA) {
+  app.innerHTML = '<div class="error"><h2>iSMART</h2><p>' + esc(ERROR || 'Không tải được số liệu.') + '</p><p class="note">Liên hệ người đã gửi link cho bạn.</p></div>';
+} else {
+  app.innerHTML = DATA.kind === 'manager' ? renderManager(DATA) : renderAmbassador(DATA);
+}
+</script>
+</body>
+</html>

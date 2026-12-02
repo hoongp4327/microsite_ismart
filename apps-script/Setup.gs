@@ -13,6 +13,7 @@ function setupWorkbook() {
   ensureSheet_(ss, TAB.LEDGER, LEDGER_COLUMNS);
   formatPlainText_(ss.getSheetByName(TAB.LEDGER), LEDGER_COLUMNS, ['synced_at', 'netlify_deleted_at']);
   ensureSheet_(ss, TAB.OPS_LOG, OPS_LOG_COLUMNS);
+  viewLinksSheet_();
   seedConfig_(ss);
   setupReport_(ss);
   protectScriptAreas_(ss);

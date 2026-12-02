@@ -25,7 +25,7 @@ Phụ huynh bấm link đại sứ  ──►  site/ (Netlify)  ──►  Netli
 | `site/shared/referral.js` | Ghi nhận mã đại sứ: tối đa 5 lượt, bỏ qua bấm link nội bộ, đọc (không sửa) 3 khoá cũ |
 | `site/shared/lead-form.js` | Gửi form vào Netlify Forms, thử lại khi lỗi mạng với cùng `lead_id` |
 | `site/forms/lead-registry.html` | Khai báo form `lead` cho Netlify. Thêm trường mới phải thêm vào đây |
-| `apps-script/` | Mã Apps Script gắn với file Sheets `HN Leads` (đồng bộ, tính đại sứ, nhập dữ liệu cũ, sao lưu, cảnh báo) |
+| `apps-script/` | Mã Apps Script gắn với file Sheets `HN Leads` (đồng bộ, tính đại sứ, nhập dữ liệu cũ, sao lưu, cảnh báo, trang xem số liệu qua link bí mật — [`docs/DASHBOARD.md`](docs/DASHBOARD.md)) |
 | `tools/build-seo.mjs` | Cập nhật canonical / og:url / sitemap / robots theo `site.config.json` |
 | `tools/dev-server.mjs` | Máy chủ thử nghiệm cục bộ, giả lập Netlify Forms |
 | `tests/` | Kiểm thử tự động (Node, không cần cài gói) |
