@@ -80,8 +80,15 @@ function syncNow() {
     throw e;
   } finally {
     lock.releaseLock();
+    // Có lead mới -> tính lại lead trùng + đại sứ ngay, để trang xem số liệu cập nhật trong vài phút
+    // thay vì chờ tác vụ đêm. Bỏ qua nếu lần chạy đã gần hết giới hạn 6 phút; tác vụ đêm sẽ bù.
+    if (counts.inserted > 0 && Date.now() - started < RECOMPUTE_AFTER_SYNC_MAX_ELAPSED_MS) {
+      try { recomputeDerived(); } catch (re) { logOps('recompute_after_sync', {}, re.message); }
+    }
   }
 }
+
+var RECOMPUTE_AFTER_SYNC_MAX_ELAPSED_MS = 4.5 * 60 * 1000;
 
 /** Ghi một dòng lead. Toàn bộ dòng ghi bằng một lệnh để không có dòng ghi dở. */
 function appendLead_(sh, row, formulaGuard) {

@@ -30,6 +30,6 @@ Tab `view_links` ghi lần xem gần nhất và số lượt xem của từng li
 
 - `apps-script/Dashboard.gs`: hàm thuần tính số liệu (test: `tests/dashboard.test.js`).
 - `apps-script/Web.gs`: `doGet`, tab `view_links`, menu. `apps-script/DashboardPage.html`: giao diện.
-- Số liệu được lưu đệm 5 phút cho mỗi link. Số lead "được ghi nhận" theo cột `attr_reason` (tính lại mỗi đêm hoặc menu "Tính lại").
+- Số liệu được lưu đệm 5 phút cho mỗi link. Số lead "được ghi nhận" theo cột `attr_reason` (tự tính lại ngay sau mỗi lần đồng bộ có lead mới, thêm một lần lúc 02:00 hằng đêm, hoặc menu "Tính lại"). Lead mới gửi hiện trên trang trong khoảng 10 phút (5 phút đồng bộ + 5 phút đệm).
 - Web app chạy dưới quyền chủ script (Execute as Me), chỉ đọc sheet, ghi duy nhất 2 cột lượt xem ở `view_links`.
 - Triển khai / cập nhật: `docs/DEPLOY.md` bước 9. **Cập nhật bản deploy cũ, không tạo deployment mới** (đổi địa chỉ thì mọi link đã gửi hỏng).
