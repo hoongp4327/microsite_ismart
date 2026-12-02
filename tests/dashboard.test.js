@@ -79,13 +79,15 @@ test('trang quản lý: không chứa tên / số điện thoại; đếm nguồ
     lead({ attr_reason: 'NO_CODE', received_ms: at('2027-02-10T03:00:00Z') }),
     lead({ capture_state: 'netlify_spam' })
   ];
+  const v0 = J(G.buildManagerView(leads.concat([lead({ attr_reason: '' })]), NOW, {}));
+  assert.equal(v0.source.pending, 1, 'lead chưa tính đại sứ không bị coi là tự tìm đến');
   const v = J(G.buildManagerView(leads, NOW, { last_sync_at: NOW - 60000 }));
   const s = JSON.stringify(v);
   assert.ok(!s.includes('Nguyễn') && !s.includes('912345'), 'không có dữ liệu cá nhân');
   assert.equal(v.total, 5);
   assert.equal(v.this_month, 4);
   assert.equal(v.prev_month, 1);
-  assert.deepEqual(v.source, { ambassador: 3, review: 1, none: 1 });
+  assert.deepEqual(v.source, { ambassador: 3, review: 1, none: 1, pending: 0 });
   assert.equal(v.ambassador_share, 60);
   assert.deepEqual(v.leaderboard.map(a => [a.name, a.total, a.enrolled]), [['Đại sứ A', 2, 1], ['Đại sứ B', 1, 0]]);
   assert.equal(v.health.spam, 1);

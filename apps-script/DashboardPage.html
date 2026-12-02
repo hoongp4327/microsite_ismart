@@ -147,12 +147,14 @@ function renderManager(d) {
       }).join('') + '</div><div class="n">' + tot + '</div></div>';
     }).join('') + '</section>';
 
-  var s = d.source, st = Math.max(s.ambassador + s.review + s.none, 1);
+  var s = d.source, st = Math.max(s.ambassador + s.review + s.none + (s.pending || 0), 1);
   h += '<div class="grid two"><section class="card"><h2>Nguồn lead</h2>' +
     '<div class="split"><div style="width:' + (s.ambassador * 100 / st) + '%;background:#E8501B"></div><div style="width:' + (s.review * 100 / st) +
-    '%;background:#F5A623"></div><div style="width:' + (s.none * 100 / st) + '%;background:#9AA5B1"></div></div>' +
+    '%;background:#F5A623"></div><div style="width:' + (s.none * 100 / st) + '%;background:#9AA5B1"></div><div style="width:' + ((s.pending || 0) * 100 / st) + '%;background:#DADFE6"></div></div>' +
     '<div class="legend"><span><i style="background:#E8501B"></i>Từ đại sứ: ' + s.ambassador + '</span><span><i style="background:#F5A623"></i>Có mã, cần xem lại: ' + s.review +
-    '</span><span><i style="background:#9AA5B1"></i>Tự tìm đến: ' + s.none + '</span></div></section>' +
+    '</span><span><i style="background:#9AA5B1"></i>Tự tìm đến: ' + s.none + '</span>' +
+    (s.pending ? '<span><i style="background:#DADFE6"></i>Đang chờ xử lý: ' + s.pending + '</span>' : '') + '</div>' +
+    (s.pending ? '<p class="note">Lead mới được xác định nguồn ở lần tính lại tiếp theo.</p>' : '') + '</section>' +
     '<section class="card"><h2>Phễu tư vấn</h2>' + bars(d.by_status, function (x) { return SCOLOR[x]; }, function (x) { return STATUS[x]; }) + '</section></div>';
 
   h += '<section class="card"><h2>12 tuần gần nhất</h2>' + columns(d.by_week, function (w) { return w.slice(8) + '/' + w.slice(5, 7); }) + '</section>';

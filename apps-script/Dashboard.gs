@@ -151,7 +151,7 @@ function buildManagerView(leads, nowMs, health) {
   months.forEach(function (m) { monthProg[m] = emptyCounts(programs); });
   var byWeek = emptyCounts(weeks);
   var byStatus = emptyCounts(STATUS_ORDER);
-  var source = { ambassador: 0, review: 0, none: 0 };
+  var source = { ambassador: 0, review: 0, none: 0, pending: 0 };
   var amb = {};
   var dup = { possible_duplicate: 0, needs_review: 0 };
   var spam = leads.filter(function (l) { return l.lead_id && l.capture_state === 'netlify_spam'; }).length;
@@ -175,6 +175,8 @@ function buildManagerView(leads, nowMs, health) {
       if (m === thisMonth) a.this_month++;
       if (st === 'enrolled') a.enrolled++;
       a.by_program[l.program] = (a.by_program[l.program] || 0) + 1;
+    } else if (!l.attr_reason) {
+      source.pending++; // mới đồng bộ, chưa chạy bước tính đại sứ
     } else if (REVIEW_REASONS.indexOf(String(l.attr_reason || '')) >= 0) {
       source.review++;
     } else {
