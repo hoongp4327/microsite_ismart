@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node --test \"tests/*.test.js\"",
     "seo": "node tools/build-seo.mjs",
-    "dev": "node tools/dev-server.mjs"
+    "dev": "node tools/dev-server.mjs",
+    "build:staging": "node tools/build-staging.mjs"
   },
   "engines": {
     "node": ">=20"

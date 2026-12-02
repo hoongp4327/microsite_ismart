@@ -4,6 +4,18 @@ Làm **staging trước**, chạy đủ mục 4, rồi mới lặp lại cho pro
 
 ## 1. Site Netlify
 
+**Staging đã có (02/12/2026):** `ismart-microsite-staging` (team ISM-MKT), https://ismart-microsite-staging.netlify.app — đã bật form detection, chặn index (noindex + robots Disallow). Deploy lại bản mới:
+
+```powershell
+npm run build:staging
+```
+
+```powershell
+netlify deploy --prod --dir dist-staging --site ismart-microsite-staging
+```
+
+Các bước dưới đây dùng khi tạo site mới (production, hoặc staging nối Git).
+
 1. Netlify → Add new project → Import from Git → chọn repo `microsite_ismart`.
    - Branch: `main`. Build command: để trống. Publish directory: `site` (đã khai báo trong `netlify.toml`).
    - Staging: đặt tên kiểu `ismart-microsite-staging`, dùng địa chỉ `*.netlify.app`, **không** gắn tên miền thật.
