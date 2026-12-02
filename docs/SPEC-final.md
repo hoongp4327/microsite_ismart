@@ -77,6 +77,7 @@ Mức độ: **Nghiêm trọng** = có thể mất lead hoặc ghi nhận sai đ
 | L28 | Site Netlify mới tạo có `processing_settings.ignore_html_forms = true` (tắt nhận diện form). Nếu quên bật, mọi POST trả `404` | Nghiêm trọng khi R2 tạo site mới | Bật qua API hoặc UI ngay khi tạo site; thêm vào tiêu chí nghiệm thu R2 và test F26 |
 | L29 | Netlify lưu `ip`, `user_agent`, `referrer` của người gửi trong submission (dữ liệu cá nhân) | Trung bình | Không chép `ip` sang Sheets; chỉ suy ra `client_env` từ `user_agent`. Việc xóa submission sau 30 ngày (7.6) cũng xóa các trường này |
 | L30 | Giá trị trông như công thức (`=HYPERLINK…`, `+1+1`, `@SUM…`) bị Akismet đưa vào spam | Thấp | Vẫn đồng bộ được nhờ L27; `sanitizeCell` vẫn bắt buộc |
+| L31 | **Netlify giới hạn số form gửi từ một IP** (đo trên staging 02/12/2026): gửi 50 form trong 1 giây thì 49 form nhận `429`; sau đó cả nhịp 1 form/giây cũng bị chặn, kéo dài khoảng 4–5 phút, không có header `Retry-After`. Mạng di động Việt Nam dùng chung IP nên có thể ảnh hưởng khách thật khi chạy quảng cáo lớn | Trung bình | `lead-form.js` coi `429` là lỗi tạm thời, thử lại 2 lần (2 s, 6 s) cùng `lead_id`; hết lượt thì báo lỗi + hotline. Thử lại tự động không vượt được khoảng chặn vài phút. Theo dõi: báo cáo hằng tuần so sánh số lượt bấm Gửi (GTM) với số lead; nếu lệch đáng kể, cân nhắc đường gửi dự phòng (phương án B, mục 3.3). Test tải F18 phải gửi giãn cách hoặc từ nhiều IP |
 
 Đánh giá chung: 3 script viết cẩn thận (có lock, honeypot, chống formula injection cơ bản). Lỗi gốc nằm ở phía client (`no-cors`), không phải ở script.
 
