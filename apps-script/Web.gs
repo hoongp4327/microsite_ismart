@@ -23,7 +23,7 @@ function doGet(e) {
   if (!link) return renderPage_(null, 'Link không hợp lệ hoặc đã hết hiệu lực.');
 
   var cache = CacheService.getScriptCache();
-  var cacheKey = 'view:' + k;
+  var cacheKey = 'view:' + (cache.get('view_gen') || '0') + ':' + k; // đổi sau mỗi lần tính lại
   var json = cache.get(cacheKey);
   if (!json) {
     var view = buildViewForLink_(link);
@@ -182,8 +182,7 @@ function createViewLink_(label, codes, replace) {
     var rows = sh.getRange(2, 1, sh.getLastRow() - 1, VIEW_LINKS_COLUMNS.length).getValues();
     rows.forEach(function (r, i) {
       if (String(r[C.codes]).trim() === codes && String(r[C.status]).trim() === 'active') {
-        sh.getRange(i + 2, C.status + 1).setValue('revoked');
-        CacheService.getScriptCache().remove('view:' + String(r[C.token]));
+        sh.getRange(i + 2, C.status + 1).setValue('revoked'); // doGet kiểm tra khoá trước bộ đệm -> chết ngay
         revoked++;
       }
     });

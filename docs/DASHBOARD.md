@@ -15,7 +15,7 @@ Chi tiết từng lead đầy đủ vẫn chỉ xem trong Google Sheets bằng t
 - **Tạo link xem cho đại sứ…**: nhập giá trị cột `code` trong tab `codes`. Một đại sứ có nhiều mã thì cách nhau dấu phẩy (`kol008@ilead, kol008@ipass`). Hộp thoại hiện link để copy.
 - **Đổi link xem của đại sứ…**: dùng khi link bị lộ. Link cũ chết ngay, gửi link mới.
 - **Tạo link trang tổng hợp (quản lý)…**: ghi chú link dành cho ai.
-- Thu hồi bằng tay: tab `view_links`, đổi `status` thành `revoked`. Có hiệu lực sau tối đa 5 phút (bộ nhớ đệm).
+- Thu hồi bằng tay: tab `view_links`, đổi `status` thành `revoked`. Có hiệu lực ngay (khoá được kiểm tra trước bộ nhớ đệm).
 
 Tab `view_links` ghi lần xem gần nhất và số lượt xem của từng link. Link xem lạ tăng đột biến là dấu hiệu bị chuyển tiếp: đổi link.
 

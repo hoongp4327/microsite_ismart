@@ -84,6 +84,8 @@ function recomputeDerived() {
     });
     sh.getRange(2, first + 1, n, last - first + 1).setValues(block);
     logOps('recompute', { rows: n, policy: policy.version }, '');
+    // Đổi "thế hệ" bộ đệm -> các trang xem số liệu lấy số mới ngay lần mở tiếp theo
+    CacheService.getScriptCache().put('view_gen', String(Date.now()), 21600);
   } finally {
     lock.releaseLock();
   }
