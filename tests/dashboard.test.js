@@ -95,3 +95,20 @@ test('trang quản lý: không chứa tên / số điện thoại; đếm nguồ
   const march = v.by_month_program.find(r => r[0] === '2027-03')[1];
   assert.equal(march[v.programs.indexOf('ilead')], 3);
 });
+
+test('bộ link đại sứ: mã hợp lệ giống referral.js, link theo chương trình, tin nhắn mẫu', () => {
+  const ref = require('../site/shared/referral.js');
+  for (const c of ['lan-nguyen', 'kol015', 't-amb1', 'Lan Nguyen', 'kol008@ilead', 'a', 'lan.nguyen']) {
+    assert.equal(G.isValidRefCode(c), ref._.normalizeCode(c) === c, c);
+  }
+  const all = J(G.buildReferralLinks('https://online.ismart.edu.vn/', 'lan-nguyen', ''));
+  assert.deepEqual(all.map(l => l.url), [
+    'https://online.ismart.edu.vn/?ref=lan-nguyen', 'https://online.ismart.edu.vn/ilead/?ref=lan-nguyen',
+    'https://online.ismart.edu.vn/ipass/?ref=lan-nguyen', 'https://online.ismart.edu.vn/iglobal/?ref=lan-nguyen']);
+  const one = J(G.buildReferralLinks('https://x.test', 'kol008', 'ipass'));
+  assert.deepEqual(one.map(l => l.url), ['https://x.test/ipass/?ref=kol008']);
+  const msg = G.buildAmbassadorMessage('chị Lan', all[2], 'https://script.google.com/x/exec?k=abc');
+  assert.ok(msg.includes('https://online.ismart.edu.vn/ipass/?ref=lan-nguyen'));
+  assert.ok(msg.includes('exec?k=abc') && msg.includes('không chia sẻ'));
+  assert.ok(!G.buildAmbassadorMessage('', all[0], '').includes('Link xem kết quả'));
+});

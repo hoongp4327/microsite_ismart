@@ -25,6 +25,7 @@ var CONFIG_DEFAULTS = [
   ['backup_retention_days', '35', 'Giữ bản sao lưu bao nhiêu ngày.'],
   ['ops_log_retention_days', '180', 'Giữ nhật ký bao nhiêu ngày.'],
   ['silence_min_daily_avg', '3', 'Cảnh báo nếu 24 giờ không có lead mà trung bình 28 ngày trước > N lead/ngày.'],
+  ['site_url', '', 'Địa chỉ website dùng để tạo link giới thiệu (staging: địa chỉ netlify.app; production: tên miền đã chốt D1).'],
   ['dashboard_url', '', 'Địa chỉ web app (…/exec) của trang xem số liệu. Điền sau khi Deploy > Web app.'],
   ['formula_guard', 'plain_text', 'plain_text (cột định dạng văn bản) hoặc apostrophe (thêm dấu \'). Đổi nếu test F08 không đạt.']
 ];

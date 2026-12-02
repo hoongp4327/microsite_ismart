@@ -212,10 +212,49 @@ function buildManagerView(leads, nowMs, health) {
   };
 }
 
+/* ---------------- Bộ link cho đại sứ ---------------- */
+
+/** Cùng quy tắc với site/shared/referral.js (CODE_RE): mã lạ sẽ bị trang web bỏ qua. */
+function isValidRefCode(c) {
+  return /^[a-z0-9_-]{2,40}$/.test(String(c || ''));
+}
+
+/**
+ * Link giới thiệu cho một dòng codes.
+ * Mã gắn chương trình (match_program) chỉ có link trang chương trình đó: bấm từ trang chung sẽ không khớp.
+ */
+function buildReferralLinks(siteUrl, matchCode, matchProgram) {
+  var base = String(siteUrl || '').trim().replace(/\/+$/, '');
+  var q = '?ref=' + encodeURIComponent(matchCode);
+  var all = [['hub', 'Trang chung (phụ huynh tự chọn)', '/'], ['ilead', 'iLEAD', '/ilead/'],
+    ['ipass', 'iPASS', '/ipass/'], ['iglobal', 'iGLOBAL', '/iglobal/']];
+  return all.filter(function (p) { return !matchProgram || p[0] === matchProgram; })
+    .map(function (p) { return { program: p[0], label: p[1], url: base + p[2] + q }; });
+}
+
+/** Tin nhắn mẫu gửi đại sứ (một bản cho mỗi link giới thiệu). */
+function buildAmbassadorMessage(name, refLink, viewUrl) {
+  var who = String(name || '').trim() || 'anh/chị';
+  var lines = [
+    'Chào ' + who + ', iSMART gửi ' + who + ' 2 đường link:',
+    '',
+    '1. Link giới thiệu (chia sẻ cho phụ huynh, đăng Facebook/Zalo thoải mái):',
+    refLink.url,
+    'Phụ huynh đăng ký qua link này sẽ được ghi nhận là do ' + who + ' giới thiệu. Vui lòng giữ nguyên link, không xoá phần "?ref=...".'
+  ];
+  if (viewUrl) {
+    lines.push('', '2. Link xem kết quả (chỉ dành riêng cho ' + who + ', vui lòng không chia sẻ):', viewUrl,
+      'Mở link này để xem số phụ huynh đã đăng ký và tình trạng tư vấn. Số liệu cập nhật sau khoảng 10 phút.');
+  }
+  lines.push('', 'Nếu phụ huynh đăng ký mà không bấm qua link, nhờ phụ huynh ghi tên ' + who + ' vào ô "Người giới thiệu" trên form.');
+  return lines.join('\n');
+}
+
 if (typeof module !== 'undefined') {
   module.exports = {
     isViewTokenShape: isViewTokenShape, safeJsonForScript: safeJsonForScript, maskPhone: maskPhone, vnMonth: vnMonth, vnWeekStart: vnWeekStart,
     lastMonths: lastMonths, leadMatchesCodes: leadMatchesCodes, buildAmbassadorView: buildAmbassadorView,
-    buildManagerView: buildManagerView
+    buildManagerView: buildManagerView, isValidRefCode: isValidRefCode, buildReferralLinks: buildReferralLinks,
+    buildAmbassadorMessage: buildAmbassadorMessage
   };
 }

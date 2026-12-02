@@ -218,6 +218,70 @@ function promptAmbassadorLink_(replace) {
   showLinkDialog_(label, res);
 }
 
+/**
+ * Bộ link cho đại sứ: chọn một dòng ở tab codes rồi bấm menu.
+ * Hiện link giới thiệu (kèm QR), link xem số liệu (dùng lại link đang chạy nếu có) và tin nhắn mẫu để copy.
+ */
+function menuAmbassadorKit() {
+  var ui = SpreadsheetApp.getUi();
+  var ss = getSpreadsheet_();
+  var cfg = readConfig();
+  var key = '';
+  var sh = ss.getActiveSheet();
+  if (sh.getName() === TAB.CODES && sh.getActiveRange() && sh.getActiveRange().getRow() >= 2) {
+    key = String(sh.getRange(sh.getActiveRange().getRow(), CODES_COLUMNS.indexOf('code') + 1).getValue()).trim().toLowerCase();
+  }
+  if (!key) {
+    var r = ui.prompt('Tạo bộ link cho đại sứ', 'Nhập mã ở cột "code" (hoặc chọn dòng của đại sứ ở tab codes rồi bấm lại menu).', ui.ButtonSet.OK_CANCEL);
+    if (r.getSelectedButton() !== ui.Button.OK) return;
+    key = r.getResponseText().trim().toLowerCase();
+  }
+  if (!key) return;
+
+  var row = readCodes_(ss, cfg).filter(function (c) { return c.code === key; })[0];
+  if (!row) { ui.alert('Không tìm thấy mã "' + key + '" trong tab codes' + (cfg.environment === 'production' ? ' (mã thử t- bị bỏ qua ở production).' : '.')); return; }
+  if (!isValidRefCode(row.match_code)) {
+    ui.alert('Mã "' + row.match_code + '" không dùng được trên link.',
+      'Mã trên link chỉ gồm chữ thường không dấu, số, "-" hoặc "_", dài 2–40 ký tự (ví dụ: lan-nguyen). Sửa cột match_code hoặc code rồi thử lại.', ui.ButtonSet.OK);
+    return;
+  }
+  var siteUrl = String(cfg.site_url || '').trim();
+  if (!/^https:\/\//.test(siteUrl)) {
+    ui.alert('Chưa có địa chỉ website', 'Điền dòng site_url trong tab config (ví dụ staging: https://ismart-microsite-staging.netlify.app). Chưa có dòng này thì chạy menu "Khởi tạo / sửa cấu trúc sổ".', ui.ButtonSet.OK);
+    return;
+  }
+  var status = String(row.status || '').toLowerCase();
+
+  // Link xem số liệu: dùng lại link đang chạy của đúng mã này, chưa có thì tạo mới
+  var token = activeViewToken_(key);
+  var created = false;
+  if (!token) { token = createViewLink_(String(row.ambassador_name || '').trim() || key, key, false).token; created = true; }
+  var base = webAppUrl_();
+  var viewUrl = base ? base + '?k=' + token : '';
+
+  var name = String(row.ambassador_name || '').trim();
+  var links = buildReferralLinks(siteUrl, row.match_code, row.match_program);
+  var t = HtmlService.createTemplateFromFile('AmbassadorKit');
+  t.data = safeJsonForScript(JSON.stringify({
+    name: name, code: key, status: status, created: created, viewUrl: viewUrl,
+    links: links.map(function (l) { return { label: l.label, url: l.url, message: buildAmbassadorMessage(name, l, viewUrl) }; })
+  }));
+  ui.showModalDialog(t.evaluate().setWidth(640).setHeight(620), 'Bộ link cho ' + (name || key));
+}
+
+/** Khoá xem đang chạy có đúng `codes` = key (một mã). */
+function activeViewToken_(key) {
+  var sh = getSpreadsheet_().getSheetByName(VIEW_LINKS_TAB);
+  if (!sh || sh.getLastRow() < 2) return '';
+  var C = {};
+  VIEW_LINKS_COLUMNS.forEach(function (c, i) { C[c] = i; });
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, VIEW_LINKS_COLUMNS.length).getValues();
+  for (var i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][C.codes]).trim().toLowerCase() === key && String(rows[i][C.status]).trim() === 'active') return String(rows[i][C.token]);
+  }
+  return '';
+}
+
 function menuCreateManagerLink() {
   var ui = SpreadsheetApp.getUi();
   var r = ui.prompt('Tạo link trang tổng hợp (quản lý)',

@@ -7,6 +7,7 @@ function onOpen() {
     .addItem('Đồng bộ ngay', 'menuSyncNow')
     .addItem('Tính lại lead trùng + đại sứ', 'menuRecompute')
     .addSeparator()
+    .addItem('Tạo bộ link cho đại sứ (dòng đang chọn ở tab codes)', 'menuAmbassadorKit')
     .addItem('Tạo link xem cho đại sứ…', 'menuCreateAmbassadorLink')
     .addItem('Đổi link xem của đại sứ (link cũ chết)…', 'menuRotateAmbassadorLink')
     .addItem('Tạo link trang tổng hợp (quản lý)…', 'menuCreateManagerLink')

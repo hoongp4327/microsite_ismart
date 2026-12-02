@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body { font:14px/1.45 Arial, Helvetica, sans-serif; color:#1A1A1A; margin:0; padding:4px 2px; }
+  h3 { font-size:14px; color:#1B3A6B; margin:16px 0 6px; }
+  .warn { background:#FFF4E0; border-left:3px solid #F5A623; padding:6px 10px; margin-bottom:8px; }
+  .ok { background:#EAF5E2; border-left:3px solid #7AB648; padding:6px 10px; margin-bottom:8px; }
+  .row { display:flex; gap:10px; align-items:center; border:1px solid #E6E6E6; border-radius:6px; padding:8px; margin:6px 0; }
+  .row.sel { border-color:#E8501B; background:#FFF6F2; }
+  .row .main { flex:1; min-width:0; }
+  .row .lbl { font-weight:bold; font-size:13px; }
+  .row input[type=text] { width:100%; box-sizing:border-box; padding:4px 6px; font-size:12px; border:1px solid #ccc; border-radius:4px; }
+  .qr { width:84px; height:84px; flex:none; } .qr img, .qr canvas { width:84px !important; height:84px !important; }
+  button { background:#E8501B; color:#fff; border:0; border-radius:4px; padding:6px 10px; cursor:pointer; font-size:12px; white-space:nowrap; }
+  button.sec { background:#fff; color:#E8501B; border:1px solid #E8501B; }
+  textarea { width:100%; box-sizing:border-box; height:170px; font:12px/1.4 Arial, sans-serif; padding:6px; }
+  .note { color:#666; font-size:12px; }
+  a { color:#E8501B; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var D = <?!= data ?>;
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function copy(id, btn) {
+  var el = document.getElementById(id); el.select();
+  try { document.execCommand('copy'); btn.textContent = 'Đã copy'; setTimeout(function () { btn.textContent = btn.dataset.t; }, 1500); } catch (e) {}
+}
+var sel = 0;
+function render() {
+  var h = '';
+  if (D.status && D.status !== 'active') h += '<div class="warn">Mã đang ở trạng thái <b>' + esc(D.status) + '</b>: lead mới sẽ không được tính. Đổi status thành active nếu đại sứ đang hoạt động.</div>';
+  h += '<h3>1. Link giới thiệu — chọn link chính để đưa vào tin nhắn</h3>';
+  D.links.forEach(function (l, i) {
+    h += '<div class="row' + (i === sel ? ' sel' : '') + '"><input type="radio" name="p" ' + (i === sel ? 'checked' : '') + ' onclick="sel=' + i + ';render()">' +
+      '<div class="main"><div class="lbl">' + esc(l.label) + '</div><input type="text" id="l' + i + '" readonly value="' + esc(l.url) + '" onclick="this.select()"></div>' +
+      '<button data-t="Copy" onclick="copy(\'l' + i + '\',this)">Copy</button>' +
+      '<div class="qr" id="q' + i + '" title="Chuột phải → Lưu hình ảnh"></div></div>';
+  });
+  h += '<div class="note">Mã QR: chuột phải → "Lưu hình ảnh" (hoặc <a href="#" onclick="dl(' + sel + ');return false">tải QR của link đang chọn</a>) để in hoặc gửi kèm.</div>';
+  h += '<h3>2. Link xem kết quả (riêng cho đại sứ)</h3>';
+  if (D.viewUrl) {
+    h += '<div class="' + (D.created ? 'ok' : 'note') + '">' + (D.created ? 'Đã tạo link xem mới.' : 'Dùng lại link xem đang chạy của mã này.') + '</div>' +
+      '<div class="row"><div class="main"><input type="text" id="v" readonly value="' + esc(D.viewUrl) + '" onclick="this.select()"></div>' +
+      '<button data-t="Copy" onclick="copy(\'v\',this)">Copy</button></div>';
+  } else {
+    h += '<div class="warn">Chưa có địa chỉ web app: điền dòng dashboard_url trong tab config. Khoá xem đã lưu ở tab view_links.</div>';
+  }
+  h += '<h3>3. Tin nhắn mẫu gửi đại sứ (Zalo)</h3><textarea id="m">' + esc(D.links[sel].message) + '</textarea>' +
+    '<p><button data-t="Copy tin nhắn" onclick="copy(\'m\',this)">Copy tin nhắn</button> <span class="note">Sửa lời chào trong ô trên nếu cần trước khi copy.</span></p>';
+  document.getElementById('app').innerHTML = h;
+  D.links.forEach(function (l, i) {
+    if (window.QRCode) new QRCode(document.getElementById('q' + i), { text: l.url, width: 256, height: 256, correctLevel: QRCode.CorrectLevel.M });
+    else document.getElementById('q' + i).innerHTML = '<span class="note">Không tải được QR</span>';
+  });
+}
+function dl(i) {
+  var c = document.querySelector('#q' + i + ' canvas');
+  if (!c) return;
+  var a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = 'qr-' + D.code + '-' + (D.links[i].url.split('/')[3] || 'hub').replace(/\?.*$/, '') + '.png';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+render();
+</script>
+</body>
+</html>

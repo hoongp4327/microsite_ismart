@@ -12,6 +12,11 @@ Chi tiết từng lead đầy đủ vẫn chỉ xem trong Google Sheets bằng t
 
 ## Cách tạo link (menu iSMART Leads)
 
+- **Tạo bộ link cho đại sứ (cách nhanh nhất)**: ở tab `codes`, bấm vào dòng của đại sứ → menu **Tạo bộ link cho đại sứ**. Hộp thoại hiện:
+  1. Link giới thiệu cho trang chung + từng chương trình (mã gắn chương trình thì chỉ có link chương trình đó), mỗi link có nút Copy và **mã QR** (chuột phải → Lưu hình ảnh).
+  2. Link xem kết quả: dùng lại link đang chạy của mã đó, chưa có thì tự tạo.
+  3. Tin nhắn mẫu gửi qua Zalo, đã điền sẵn 2 link; chọn link chính ở mục 1, sửa lời chào rồi bấm Copy.
+  Cần điền `site_url` trong tab `config` (địa chỉ website: staging là địa chỉ netlify.app, production là tên miền đã chốt).
 - **Tạo link xem cho đại sứ…**: nhập giá trị cột `code` trong tab `codes`. Một đại sứ có nhiều mã thì cách nhau dấu phẩy (`kol008@ilead, kol008@ipass`). Hộp thoại hiện link để copy.
 - **Đổi link xem của đại sứ…**: dùng khi link bị lộ. Link cũ chết ngay, gửi link mới.
 - **Tạo link trang tổng hợp (quản lý)…**: ghi chú link dành cho ai.
