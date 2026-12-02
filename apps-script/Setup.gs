@@ -28,13 +28,20 @@ function setupWorkbook() {
 function ensureSheet_(ss, name, columns) {
   var sh = ss.getSheetByName(name) || ss.insertSheet(name);
   var header = sh.getRange(1, 1, 1, columns.length);
-  var current = header.getValues()[0];
+  var current = header.getValues()[0].map(String);
+  var labels = columnLabels(columns, name);
+  var notes = header.getNotes()[0].map(String);
   var empty = current.every(function (v) { return v === ''; });
-  if (empty) {
-    header.setValues([columns]);
-  } else if (current.join('|') !== columns.join('|')) {
+  // Ô tiêu đề hợp lệ khi là: tên kỹ thuật (sổ tạo trước bản tiếng Việt), nhãn hiện hành, hoặc nhãn cũ có ghi chú đúng tên kỹ thuật.
+  // Code đọc cột theo vị trí, nên ghi lại nhãn tiếng Việt mới nhất là an toàn.
+  var known = current.every(function (v, i) {
+    return v === columns[i] || v === labels[i] || notes[i].indexOf('(tên kỹ thuật: ' + columns[i] + ')') >= 0;
+  });
+  if (!empty && !known) {
     throw new Error('Tab "' + name + '" đã có tiêu đề khác thiết kế. Kiểm tra tay trước khi chạy lại setup.');
   }
+  header.setValues([labels]);
+  header.setNotes([columnNotes(columns, name)]);
   header.setFontWeight('bold');
   sh.setFrozenRows(1);
   return sh;
@@ -55,7 +62,7 @@ function formatLeads_(sh) {
   var rows = Math.max(sh.getMaxRows() - 1, 1);
   var statusCol = colIndex(LEADS_COLUMNS, 'sales_status') + 1;
   sh.getRange(2, statusCol, rows, 1).setDataValidation(
-    SpreadsheetApp.newDataValidation().requireValueInList(SALES_STATUS, true).setAllowInvalid(false).build());
+    SpreadsheetApp.newDataValidation().requireValueInList(SALES_STATUS_VI, true).setAllowInvalid(false).build());
   var dupCol = colIndex(LEADS_COLUMNS, 'dup_status_override') + 1;
   sh.getRange(2, dupCol, rows, 1).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(DUP_STATUS, true).setAllowInvalid(false).build());

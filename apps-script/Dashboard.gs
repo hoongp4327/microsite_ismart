@@ -66,8 +66,7 @@ function lastWeeks(nowMs, n) {
 }
 
 function statusOf(l) {
-  var s = String(l.sales_status || '').trim().toLowerCase();
-  return STATUS_ORDER.indexOf(s) >= 0 ? s : 'new';
+  return salesStatusKey(l.sales_status); // nhận cả "Đã liên hệ" lẫn "contacted"
 }
 function isCounted(l) { return l.lead_id && l.capture_state !== 'netlify_spam'; }
 function isCredited(l) { return CREDITED_REASONS.indexOf(String(l.attr_reason || '')) >= 0; }

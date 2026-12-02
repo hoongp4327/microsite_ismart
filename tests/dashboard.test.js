@@ -112,3 +112,22 @@ test('bộ link đại sứ: mã hợp lệ giống referral.js, link theo chư�
   assert.ok(msg.includes('exec?k=abc') && msg.includes('không chia sẻ'));
   assert.ok(!G.buildAmbassadorMessage('', all[0], '').includes('Link xem kết quả'));
 });
+
+test('tiêu đề tiếng Việt: đủ nhãn, không trùng trong một tab, ghi chú có tên kỹ thuật; tình trạng tiếng Việt', () => {
+  const S = G;
+  for (const [tab, cols] of [['leads', S.LEADS_COLUMNS], ['codes', S.CODES_COLUMNS]]) {
+    const labels = J(S.columnLabels(cols, tab));
+    assert.equal(labels.length, cols.length);
+    assert.equal(new Set(labels).size, labels.length, tab + ': nhãn trùng');
+    const notes = J(S.columnNotes(cols, tab));
+    cols.forEach((c, i) => { if (labels[i] !== c) assert.ok(notes[i].includes('(tên kỹ thuật: ' + c + ')'), c); });
+  }
+  const vl = ['label', 'codes', 'token', 'status', 'created_at', 'created_by', 'last_viewed_at', 'view_count'];
+  assert.ok(J(S.columnNotes(vl, 'view_links'))[3].includes('revoked'));
+  assert.equal(S.salesStatusKey('Đã liên hệ'), 'contacted');
+  assert.equal(S.salesStatusKey(' đã đăng ký học '), 'enrolled');
+  assert.equal(S.salesStatusKey('enrolled'), 'enrolled');
+  assert.equal(S.salesStatusKey(''), 'new');
+  const v = J(G.buildAmbassadorView([{ lead_id: 'a', received_ms: NOW, program: 'ilead', capture_state: 'verified', attr_code: 'x', attr_reason: 'MANUAL', sales_status: 'Đã đăng ký học' }], {}, [{ match_code: 'x', match_program: '' }], NOW));
+  assert.equal(v.enrolled, 1);
+});
