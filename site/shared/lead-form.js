@@ -14,8 +14,8 @@
 
    Quy tắc:
    - POST application/x-www-form-urlencoded tới "/" (Netlify không nhận JSON).
-   - 2xx = thành công. Lỗi mạng / quá 15 giây / 5xx -> thử lại 2 lần (2 s, 5 s)
-     với CÙNG lead_id. 4xx -> báo lỗi, không thử lại.
+   - 2xx = thành công. Lỗi mạng / quá 15 giây / 5xx / 429 -> thử lại 2 lần (2 s, 6 s)
+     với CÙNG lead_id. 4xx khác -> báo lỗi, không thử lại.
    - lead_id chỉ đổi khi: gửi thành công, hoặc gửi lỗi rồi người dùng sửa form.
    - Không lưu dữ liệu cá nhân xuống trình duyệt.
    ========================================================================= */
@@ -28,7 +28,7 @@
 
   var FORM_NAME = 'lead';
   var TIMEOUT_MS = 15000;
-  var RETRY_DELAYS_MS = [2000, 5000];
+  var RETRY_DELAYS_MS = [2000, 6000];
   var DEFAULT_CONSENT_VERSION = 'implicit-2026-12';
   var CANONICAL_FIELDS = ['parent_name', 'phone', 'child_name', 'child_grade', 'school', 'goal', 'request_type', 'referrer_declared'];
   var MAX_FIELD = 200;
@@ -70,7 +70,9 @@
   /** Phân loại phản hồi (hàm thuần). */
   function classify(status) {
     if (status >= 200 && status < 300) return 'ok';
-    if (status >= 500 || status === 0) return 'retry';
+    // 429: Netlify giới hạn số lần gửi theo IP (đo trên staging 02/12/2026). Mạng di động dùng chung IP,
+    // nên coi là lỗi tạm thời và thử lại, không coi là bị từ chối.
+    if (status >= 500 || status === 0 || status === 429) return 'retry';
     return 'rejected';
   }
 

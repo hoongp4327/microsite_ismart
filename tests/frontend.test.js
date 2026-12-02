@@ -78,6 +78,7 @@ test('classify: 2xx ok, 4xx rejected, 5xx/0 retry', () => {
   assert.equal(Lead._.classify(200), 'ok');
   assert.equal(Lead._.classify(404), 'rejected'); // form chưa bật nhận diện (L28, F26)
   assert.equal(Lead._.classify(503), 'retry');
+  assert.equal(Lead._.classify(429), 'retry'); // Netlify giới hạn theo IP (đo trên staging)
   assert.equal(Lead._.classify(0), 'retry');
 });
 
