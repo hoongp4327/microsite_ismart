@@ -55,7 +55,7 @@ npm run seo
 
 ## Triển khai
 
-Làm theo [`docs/DEPLOY.md`](docs/DEPLOY.md): staging trước, chạy đủ test, rồi mới production. Vận hành hằng ngày: [`docs/RUNBOOK.md`](docs/RUNBOOK.md). Chuyển link từ các subdomain cũ (bước R2): [`docs/CUTOVER.md`](docs/CUTOVER.md).
+Làm theo [`docs/DEPLOY.md`](docs/DEPLOY.md): staging trước, chạy đủ test, rồi mới production. Vận hành hằng ngày: [`docs/RUNBOOK.md`](docs/RUNBOOK.md). Chuyển link từ các subdomain cũ (bước R2): [`docs/CUTOVER.md`](docs/CUTOVER.md). Đề xuất SEO chưa làm: [`docs/SEO-BACKLOG.md`](docs/SEO-BACKLOG.md).
 
 ## Còn chờ quyết định trước khi chạy thật
 
